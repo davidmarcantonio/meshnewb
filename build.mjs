@@ -44,6 +44,10 @@ copyFileSync("assets/m-powered.svg", `${out}/m-powered.svg`);
 // Link-preview image and icons. Committed files, copied as-is (assets/src/og.html is what og.png was rendered from).
 const STATIC = ["og.png", "favicon.ico", "favicon.svg", "apple-touch-icon.png"];
 for (const f of STATIC) copyFileSync(`assets/${f}`, `${out}/${f}`);
+// Printable flyers for the About tab. Committed files, rendered from assets/flyers/src by assets/flyers/render.mjs.
+const FLYERS = ["meshnewb-flyer-a.pdf", "meshnewb-flyer-a.png", "meshnewb-flyer-b.pdf", "meshnewb-flyer-b.png"].map((f) => `flyers/${f}`);
+mkdirSync(`${out}/flyers`, { recursive: true });
+for (const f of FLYERS) copyFileSync(`assets/${f}`, `${out}/${f}`);
 
 // The checked-out commit, not GITHUB_SHA: the daily presets refresh rebuilds the already-deployed app commit.
 const git = (cwd, args) => execSync(`git ${args}`, { cwd, stdio: ["ignore", "pipe", "ignore"] }).toString().trim();
@@ -95,14 +99,14 @@ const vars = {
   PRESETS_REPO, PRESETS_COMMIT: presetsCommit, PRESETS_COMMIT_SHORT: presetsCommit.slice(0, 7), PRESETS_DATE: presetsDate,
   PRESETS_COUNT: String(index.communities.length),
 };
-// One template, six addresses. / opens on the "Set up a radio" tab; /radio/, /join/, /family/, /check/ and /use/ are the same page
+// One template, seven addresses. / opens on the "Set up a radio" tab; /radio/, /join/, /family/, /check/, /use/ and /about/ are the same page
 // opening on their own tab, so links from before the tabs keep working.
 const render = (file, extra) => readFileSync(file, "utf8").replace(/\{\{(\w+)\}\}/g, (m, k) => {
   const v = { ...vars, ...extra }; if (!(k in v)) throw new Error(`unknown placeholder ${m}`); return v[k];
 });
-const PAGES = ["index.html", "radio/index.html", "join/index.html", "family/index.html", "check/index.html", "use/index.html"];
+const PAGES = ["index.html", "radio/index.html", "join/index.html", "family/index.html", "check/index.html", "use/index.html", "about/index.html"];
 writeFileSync(`${out}/index.html`, render("src/index.html", { PAGE: "radio", ROOT: "" }));
-for (const page of ["radio", "join", "family", "check", "use"]) {
+for (const page of ["radio", "join", "family", "check", "use", "about"]) {
   mkdirSync(`${out}/${page}`, { recursive: true });
   writeFileSync(`${out}/${page}/index.html`, render("src/index.html", { PAGE: page, ROOT: "../" }));
 }
@@ -113,6 +117,6 @@ const manifest = {
   commit, repo, files: {},
   presets: { repo: PRESETS_REPO, commit: presetsCommit, date: presetsDate, count: index.communities.length, files: presetFiles },
 };
-for (const f of [...PAGES, "app.js", "app.css", "m-powered.svg", ...STATIC]) manifest.files[f] = sha256(readFileSync(`${out}/${f}`));
+for (const f of [...PAGES, "app.js", "app.css", "m-powered.svg", ...STATIC, ...FLYERS]) manifest.files[f] = sha256(readFileSync(`${out}/${f}`));
 writeFileSync(`${out}/build.json`, JSON.stringify(manifest, null, 2) + "\n");
 console.log(`app.js ${js.length} bytes  sha256 ${vars.APP_SHA256}\ncommit ${commit}\npresets ${index.communities.length} communities, ${PRESETS_REPO} @ ${presetsCommit} (${presetsDate})`);

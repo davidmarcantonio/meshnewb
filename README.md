@@ -4,13 +4,14 @@ Flash and configure a [Meshtastic](https://meshtastic.org) node from your browse
 
 Live at https://mesh.marcantonio.me:
 
-- `/` is the whole tool on one page, with five tabs. It opens on "Set up a radio".
-- `/radio/`, `/join/`, `/family/`, `/check/` and `/use/` are the same page opening on that tab, so older links keep working. The tab is fixed at build time; the page reads nothing from its address.
+- `/` is the whole tool on one page, with six tabs. It opens on "Set up a radio".
+- `/radio/`, `/join/`, `/family/`, `/check/`, `/use/` and `/about/` are the same page opening on that tab, so older links keep working. The tab is fixed at build time; the page reads nothing from its address.
 - **Set up a radio** flashes and configures one radio.
 - **Family or group channel** gives several radios the same private channel, one after another. The key is generated in the tab and kept in memory only; the page offers a one-time QR code to print when the channel is created, and never shows the key again (no link is displayed or accepted). A radio that already has the channel can be read to set up another.
 - **See how a radio is set** reads a plugged-in radio and shows how it is set: board, firmware (and whether it is out of date), region and preset, channels, Bluetooth, WiFi, MQTT. It is read-only and sends the radio no settings. Channel keys, WiFi passwords, Bluetooth PINs and admin keys are never displayed, only whether one is set.
 
-- **Use your radio** is for after setup: how to message a private channel and one person in the Meshtastic phone app, what the delivery line under a message means, and a pretend phone to practice on (`src/practice.js`). It talks to no radio and makes no requests, and it is the one tab that is useful on a phone.
+- **Use your radio** is for after setup: how to message a private channel and one person in the Meshtastic phone app, what the delivery line under a message means, and a pretend phone to practice on (`src/practice.js`). It talks to no radio and makes no requests, and, with What is Meshtastic?, one of the two tabs that are useful on a phone.
+- **What is Meshtastic?** (`/about/`) is for people who don't have a radio yet: what it is and isn't, drawings of how a message travels, a short list of radios people use, and two printable US Letter flyers (`assets/flyers/`, rendered by `node assets/flyers/render.mjs`) whose QR code lands on this tab. No requests, no cable.
 
 All six addresses are built from one commit and share `app.js`. Unofficial. Not affiliated with Meshtastic LLC.
 

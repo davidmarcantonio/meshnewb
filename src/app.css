@@ -163,8 +163,8 @@ details.mini p { font-size: 13px; color: var(--text-2); margin: 6px 0; }
 details.mini b { color: var(--text); font-weight: 500; }
 label.inline .hint { display: inline; margin: 0; }
 
-/* One template, five pages: /radio/, /join/, /family/, /check/ and /use/. Each hides the parts that don't name it. */
-body[data-page="radio"] [data-only]:not([data-only~="radio"]), body[data-page="family"] [data-only]:not([data-only~="family"]), body[data-page="check"] [data-only]:not([data-only~="check"]), body[data-page="join"] [data-only]:not([data-only~="join"]), body[data-page="use"] [data-only]:not([data-only~="use"]) { display: none; }
+/* One template, six pages: /radio/, /join/, /family/, /check/, /use/ and /about/. Each hides the parts that don't name it. */
+body[data-page="radio"] [data-only]:not([data-only~="radio"]), body[data-page="family"] [data-only]:not([data-only~="family"]), body[data-page="check"] [data-only]:not([data-only~="check"]), body[data-page="join"] [data-only]:not([data-only~="join"]), body[data-page="use"] [data-only]:not([data-only~="use"]), body[data-page="about"] [data-only]:not([data-only~="about"]) { display: none; }
 /* Join a local mesh: always the community picker, whatever mode the Set up tab was left in. */
 body[data-page="join"] #panel-community { display: block !important; }
 body[data-page="join"] #panel-standard, body[data-page="join"] #panel-manual, body[data-page="join"] #btn-customize { display: none !important; }
@@ -184,16 +184,14 @@ body[data-page="join"] #panel-standard, body[data-page="join"] #panel-manual, bo
 .pagetabs button:hover:not(:disabled) { background: var(--tint); }
 .pagetabs button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
 /* Keyed on the page, not on script state, so the right tab is marked from the first paint. */
-body[data-page="radio"] .pagetabs [data-tab="radio"], body[data-page="family"] .pagetabs [data-tab="family"], body[data-page="check"] .pagetabs [data-tab="check"], body[data-page="join"] .pagetabs [data-tab="join"], body[data-page="use"] .pagetabs [data-tab="use"] { background: var(--tint); border-color: var(--accent); box-shadow: inset 0 -3px 0 var(--accent); }
+body[data-page="radio"] .pagetabs [data-tab="radio"], body[data-page="family"] .pagetabs [data-tab="family"], body[data-page="check"] .pagetabs [data-tab="check"], body[data-page="join"] .pagetabs [data-tab="join"], body[data-page="use"] .pagetabs [data-tab="use"], body[data-page="about"] .pagetabs [data-tab="about"] { background: var(--tint); border-color: var(--accent); box-shadow: inset 0 -3px 0 var(--accent); }
 .pagetabs button:disabled { cursor: not-allowed; opacity: .55; }
-/* The fifth choice is what comes after the other four, so it sits under them at full width. */
-.pagetabs [data-tab="use"] { grid-column: 1 / -1; }
 .tabintro { margin-top: 14px; }
 .tabintro p b { color: var(--text); font-weight: 500; }
 @media (max-width: 640px) { .pagetabs { grid-template-columns: 1fr; } }
 
 /* Nothing is plugged in on this tab: the cable checklist and the USB privacy line would only be in the way. */
-body[data-page="use"] #prereq, body[data-page="use"] .privacy-teaser { display: none; }
+body[data-page="use"] #prereq, body[data-page="use"] .privacy-teaser, body[data-page="about"] #prereq, body[data-page="about"] .privacy-teaser { display: none; }
 /* ===== Use your radio: steps for the real phone, and a pretend phone to practice on (src/practice.js). ===== */
 .use-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .use-cols .card p { margin: 0; }
@@ -311,15 +309,15 @@ body[data-page="use"] ul.plain b { color: var(--text); font-weight: 500; }
 .practice .send.target, .practice .compose input.target { outline-offset: 2px; }
 @keyframes pr-pulse { 50% { outline-color: rgba(255, 159, 10, .25); } }
 @media (prefers-reduced-motion: reduce) { .practice .target { animation: none; } }
-/* On a phone this is the tab people came for, so the five choices shrink to a compact grid and the guide starts sooner. */
+/* On a phone these are the tabs people came for (the flyers' QR code lands on About), so the six choices shrink to a compact grid and the guide starts sooner. */
 @media (max-width: 640px) {
-  body[data-page="use"] .pagetabs { grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
-  body[data-page="use"] .pagetabs button { padding: 10px 12px; }
-  body[data-page="use"] .pagetabs button { justify-content: center; }
+  body[data-page="use"] .pagetabs, body[data-page="about"] .pagetabs { grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 12px; }
+  body[data-page="use"] .pagetabs button, body[data-page="about"] .pagetabs button { padding: 8px 10px; min-height: 44px; }
+  body[data-page="use"] .pagetabs button, body[data-page="about"] .pagetabs button { justify-content: center; }
   /* The label wraps beside its emoji, not under it. */
-  body[data-page="use"] .pagetabs button b { display: flex; align-items: flex-start; font-size: 14px; line-height: 1.3; margin: 0; }
-  body[data-page="use"] .pagetabs button span { display: none; }
-  body[data-page="use"] header.site > p { display: none; }
+  body[data-page="use"] .pagetabs button b, body[data-page="about"] .pagetabs button b { display: flex; align-items: flex-start; font-size: 14px; line-height: 1.25; margin: 0; }
+  body[data-page="use"] .pagetabs button span, body[data-page="about"] .pagetabs button span { display: none; }
+  body[data-page="use"] header.site > p, body[data-page="about"] header.site > p { display: none; }
   .kinds .card p.hint { display: none; }
   /* A heading and its aside stack on a phone; side by side they both wrap into ragged columns. */
   section[data-only~="use"] h2 { flex-direction: column; gap: 2px; }
@@ -341,4 +339,45 @@ body[data-page="use"] ul.plain b { color: var(--text); font-weight: 500; }
   .practice .screen { height: 500px; height: clamp(330px, calc(100svh - 310px), 500px); }
   .practice .pr-phone { max-width: 360px; width: 100%; margin: 0 auto; }
   table.statuses th { width: 42%; }
+}
+
+/* ===== What is Meshtastic? (about tab): drawings, the radio list and the flyers. ===== */
+.art { display: block; width: 100%; height: auto; margin: 4px 0 8px; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.art .ink { stroke: var(--text-2); stroke-width: 2; fill: none; }
+.art .soft { fill: var(--tint); }
+.art .fillbg { fill: var(--bg); }
+.art .dark { fill: #0c0d16; }
+.art .acc { fill: var(--accent); stroke: none; }
+.art .hop { stroke: var(--accent); stroke-width: 3; stroke-dasharray: 2 9; fill: none; }
+.art .bt { stroke: var(--muted); stroke-width: 2; stroke-dasharray: 1 6; fill: none; }
+.art .mast { stroke: var(--accent); stroke-width: 3; }
+.art .no { stroke: var(--err); stroke-width: 3; }
+.art .ring { fill: rgba(145, 132, 217, .12); stroke: var(--accent); stroke-width: 1.5; }
+.art .reach { fill: rgba(145, 132, 217, .10); stroke: var(--accent-deep); stroke-width: 1.5; stroke-dasharray: 4 5; }
+.art .dim { fill: var(--muted); }
+.art .lock rect { fill: var(--bg); }
+.art .bubble-me { fill: #0c0d16; stroke: var(--border); }
+.art .bubble-them { fill: var(--accent-deep); }
+.art text { font: 400 13px var(--font); fill: var(--hint); stroke: none; }
+.art text.on-bubble { font-size: 15px; font-weight: 500; fill: var(--text); }
+.art.wide { max-width: 760px; }
+.examples { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.examples figure { margin: 0; border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg); padding: 10px 12px 12px; }
+.examples figcaption { font-size: 13px; color: var(--text-2); }
+.examples figcaption b, .is b, .isnt b { color: var(--text); font-weight: 500; }
+ul.is li::marker { color: var(--ok); }
+ul.isnt li::marker { color: var(--err); }
+table.radios th span { display: block; font-weight: 400; font-size: 12px; color: var(--muted); margin-top: 2px; }
+table.radios td { color: var(--text-2); }
+table.radios td b { color: var(--text); font-weight: 500; }
+.flyers { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 12px; }
+.flyers a { display: block; border: 1px solid var(--border); border-radius: var(--radius); padding: 10px; background: var(--bg); color: var(--text-2); font-size: 13px; }
+.flyers a:hover { border-color: var(--accent); color: var(--text); }
+.flyers img { display: block; width: 100%; height: auto; border-radius: 4px; margin-bottom: 8px; }
+.flyers b { color: var(--accent); font-weight: 500; margin-left: 4px; }
+@media (max-width: 760px) { .examples { grid-template-columns: 1fr; } section[data-only~="about"] h2 { flex-direction: column; gap: 2px; } }
+@media (max-width: 480px) { .flyers { grid-template-columns: 1fr; } }
+@media (max-width: 480px) {
+  table.radios th, table.radios td { display: block; width: auto; }
+  table.radios th { border-bottom: 0; padding-bottom: 2px; }
 }
