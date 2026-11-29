@@ -38,22 +38,22 @@
   <div class="eyebrow">Meshtastic · from your browser</div>
   <h1>MeshNewb<span class="dot">.</span> get your radios talking</h1>
   <p>Meshtastic radios send text messages to each other with no cell service and no internet. This page sets them up over a USB cable. Pick what you want to do.</p>
-  <!-- One page, six choices in a 2x3 grid: four jobs that need a cable, using the radio afterwards, and what Meshtastic is (still tabs to a screen reader). A tab only changes which parts show (body data-page); nothing is read from the address. -->
+  <!-- One page, six choices in a 2x3 grid: what Meshtastic is first, then four jobs that need a cable and using the radio afterwards (still tabs to a screen reader). A tab only changes which parts show (body data-page); nothing is read from the address. -->
   <div class="pagetabs" role="tablist" aria-label="What do you want to do?">
+    <button type="button" role="tab" data-tab="about"><b><i class="ico" aria-hidden="true">📖</i>What is Meshtastic?</b><span>What it is, what it isn't, which radio to buy</span></button>
     <button type="button" role="tab" data-tab="radio"><b><i class="ico" aria-hidden="true">📻</i>Set up a radio</b><span>New radio? Start here</span></button>
     <button type="button" role="tab" data-tab="join"><b><i class="ico" aria-hidden="true">📡</i>Join a local mesh</b><span>Mesh settings only, keeps the rest</span></button>
     <button type="button" role="tab" data-tab="family"><b><i class="ico" aria-hidden="true">👥</i>Family or group channel</b><span>One private channel, several radios</span></button>
     <button type="button" role="tab" data-tab="check"><b><i class="ico" aria-hidden="true">🔍</i>See how a radio is set</b><span>Look at its settings, change nothing</span></button>
     <button type="button" role="tab" data-tab="use"><b><i class="ico" aria-hidden="true">💬</i>Use your radio</b><span>Set up already? Send your first message</span></button>
-    <button type="button" role="tab" data-tab="about"><b><i class="ico" aria-hidden="true">📖</i>What is Meshtastic?</b><span>What it is, what it isn't, which radio to buy</span></button>
   </div>
   <div class="tabintro">
+    <p data-only="about"><b>What is Meshtastic?</b> Small, cheap radios that pass text messages to each other with no cell service or internet. What they can and can't do, which ones people buy, and flyers to help grow your local mesh. No cable needed for this part.</p>
     <p data-only="radio"><b>Set up a radio.</b> For a new radio, or one that needs a fresh start. Plug it in, check the name and PIN this page picked for you, press one button.</p>
     <p data-only="join"><b>Join a local mesh.</b> For a radio that is already set up. Pick the mesh near you, plug in, press one button. This tab changes only the radio's mesh settings: modem preset, frequency slot, hop limit and whatever else that group publishes. Its name, Bluetooth or WiFi, PIN and private channels stay as they are.</p>
     <p data-only="family"><b>Family or group channel.</b> Give several radios the same private channel so your household or group can message each other. Create the channel once, then plug in each radio in turn. The channel key is made in this tab and goes to your radios over USB and nowhere else. Do this after every radio is set up.</p>
     <p data-only="check"><b>See how a radio is set.</b> Plug in a radio and press the button. This page reads its settings over USB and shows them here. It changes nothing on the radio. Your radio's settings stay in this tab; the only outside request is to Meshtastic's server, to ask for the current firmware version.</p>
     <p data-only="use"><b>Use your radio.</b> Your radio is set up. Here is how to send a message from the Meshtastic app on your phone, and how to name your family's radios so you know who is who. No cable needed, and this part works on a phone too.</p>
-    <p data-only="about"><b>What is Meshtastic?</b> Small, cheap radios that pass text messages to each other with no cell service or internet. What they can and can't do, which ones people buy, and flyers to help grow your local mesh. No cable needed for this part.</p>
   </div>
 </header>
 

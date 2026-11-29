@@ -128,9 +128,9 @@ try:
     pg.click(".pagetabs [data-tab=family]"); pg.click("section[data-only~=family] .callout a[data-goto=use]")
     assert pg.evaluate("document.body.dataset.page") == "use"
     pg.focus(".pagetabs [data-tab=use]"); pg.keyboard.press("ArrowRight")
-    assert pg.evaluate("document.body.dataset.page") == "about"
+    assert pg.evaluate("document.body.dataset.page") == "about", "the last tab wraps to the first"
     pg.keyboard.press("ArrowRight")
-    assert pg.evaluate("document.body.dataset.page") == "radio", "the last tab wraps to the first"
+    assert pg.evaluate("document.body.dataset.page") == "radio"
     pg.click(".pagetabs [data-tab=use]"); pg.click("section[data-only~=use] a[data-goto=family]")
     assert pg.evaluate("document.body.dataset.page") == "family"
     clean(pg)
