@@ -19,13 +19,13 @@
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="MeshNewb. At dusk, the message &quot;Everyone OK?&quot; hops from a radio on one roof to the next, over a tower on a hill, and comes back as &quot;All good here.&quot;">
+<meta property="og:image:alt" content="MeshNewb. At dusk, the message &quot;Everyone OK?&quot; hops from a radio on one roof to the next, over a radio on a hilltop, and comes back as &quot;All good here.&quot;">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="MeshNewb: get your Meshtastic radios talking">
 <meta name="twitter:description" content="Set up a Meshtastic radio from your browser over a USB cable. Nothing to install, no account, no cookies.">
 <meta name="twitter:image" content="{{SITE}}/og.png">
-<meta name="twitter:image:alt" content="MeshNewb. At dusk, the message &quot;Everyone OK?&quot; hops from a radio on one roof to the next, over a tower on a hill, and comes back as &quot;All good here.&quot;">
+<meta name="twitter:image:alt" content="MeshNewb. At dusk, the message &quot;Everyone OK?&quot; hops from a radio on one roof to the next, over a radio on a hilltop, and comes back as &quot;All good here.&quot;">
 <link rel="icon" href="{{ROOT}}favicon.ico" sizes="48x48">
 <link rel="icon" href="{{ROOT}}favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="{{ROOT}}apple-touch-icon.png">
@@ -83,7 +83,7 @@
     <section class="panel" data-only="about">
       <h2><span>How a message travels</span><small>no towers, no internet</small></h2>
       <svg class="scene" viewBox="0 0 760 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="sc-hop-t" font-family="Inter, system-ui, sans-serif">
-  <title id="sc-hop-t">At dusk, a phone sends "Everyone OK?" over Bluetooth to a small radio on a house. The message hops from radio to radio, across rooftops and a radio tower on a hill, to a house across town, where another phone answers "All good here."</title>
+  <title id="sc-hop-t">At dusk, a phone sends "Everyone OK?" over Bluetooth to a small radio on a house. The message hops from radio to radio, across rooftops and a small radio on a mast on a hilltop, to a house across town, where another phone answers "All good here."</title>
   <defs>
     <linearGradient id="hop-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#151a33"/><stop offset=".55" stop-color="#352c58"/><stop offset="1" stop-color="#7a5476"/></linearGradient>
     <linearGradient id="hop-far" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3560"/><stop offset="1" stop-color="#262443"/></linearGradient>
@@ -103,8 +103,12 @@
     <circle cx="548" cy="44" r="14" fill="#f4ecd6" opacity=".9"/><circle cx="554" cy="39" r="13" fill="#2b2550" opacity=".6"/>
     <path d="M0 224 C70 196 150 206 230 194 C300 184 340 200 410 190 C500 178 580 204 660 192 C710 186 740 194 760 192 V320 H0 Z" fill="url(#hop-far)"/>
     <path d="M232 320 C280 262 330 170 380 158 C430 170 480 262 528 320 Z" fill="url(#hop-hill)"/>
-    <g stroke="#9aa0b8" stroke-width="2" fill="none" stroke-linecap="round"><path d="M368 162 L380 96 L392 162"/><path d="M371 146 H389 M373 132 H387 M375 118 H385 M377 106 H383"/><path d="M371 146 L387 132 M389 146 L373 132 M373 132 L385 118 M387 132 L375 118"/><path d="M380 96 V74"/></g>
-    <rect x="374" y="98" width="12" height="9" rx="2" fill="#2a2d3d" stroke="#c9bdff" stroke-width="1"/>
+    <g id="hop-hilltop" stroke-linecap="round">
+      <path d="M380 160 V107" stroke="#9aa0b8" stroke-width="2.4"/><path d="M375 160 H385" stroke="#9aa0b8" stroke-width="2"/>
+      <path d="M380 126 H385" stroke="#9aa0b8" stroke-width="1.4"/><path d="M385 119 L397 124 V134 L385 129 Z" fill="#2b3a66" stroke="#7f8ab0" stroke-width="1"/>
+      <path d="M380 97 V76" stroke="#c9cde0" stroke-width="1.4"/>
+      <rect x="374" y="97" width="12" height="11" rx="2" fill="#2a2d3d" stroke="#c9bdff" stroke-width="1"/><circle cx="383" cy="100.5" r="1" fill="#8fe3a8"/>
+    </g>
     <path d="M0 262 C120 254 240 258 380 256 C520 254 640 260 760 256 V320 H0 Z" fill="url(#hop-ground)"/>
     <g fill="#1a2a1f"><circle cx="196" cy="236" r="16"/><circle cx="210" cy="226" r="14"/><circle cx="222" cy="240" r="13"/><circle cx="548" cy="238" r="15"/><circle cx="560" cy="226" r="13"/><circle cx="574" cy="240" r="14"/><circle cx="30" cy="244" r="12"/><circle cx="738" cy="242" r="13"/></g>
     <g fill="#2a1d16"><rect x="207" y="248" width="4" height="14"/><rect x="559" y="248" width="4" height="14"/></g>
@@ -157,7 +161,7 @@
       <path d="M612 56 h126 a10 10 0 0 1 10 10 v16 a10 10 0 0 1 -10 10 h-18 v10 l-12 -10 h-96 a10 10 0 0 1 -10 -10 v-16 a10 10 0 0 1 10 -10 z" fill="#6f62c4"/>
       <text x="626" y="79" fill="#fff">All good here.</text>
     </g>
-    <g font-size="12" fill="#c9cde0"><text x="70" y="140">Bluetooth</text><text x="380" y="298" text-anchor="middle">each radio passes the message along</text></g>
+    <g font-size="12" fill="#c9cde0"><text x="70" y="140">Bluetooth</text><text x="380" y="298" text-anchor="middle">each radio passes the message along</text><text x="380" y="186" text-anchor="middle" font-size="11">hilltop radio</text></g>
   </g>
 </svg>
       <p class="note">Your <b>phone</b> talks to your <b>radio</b> over Bluetooth, using the free Meshtastic app. Your radio sends the message over the air, and every radio that hears it passes it along, a few hops at most. Radios on hills, rooftops and towers carry the most.</p>

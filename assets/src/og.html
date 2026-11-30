@@ -1,6 +1,6 @@
 <!DOCTYPE html><html><head><meta charset="utf-8"><style>
 /* Link-preview card (og.png, 1200x630). The About tab's dusk scene, recomposed for a share card:
-   one question goes out, it hops roof to roof over the hill, the answer comes back.
+   one question goes out, it hops roof to roof via the hilltop radio, the answer comes back.
    iMessage/Slack print the title and domain under the image, so the image carries the wordmark and the story only.
    Render: google-chrome --headless=new --hide-scrollbars --allow-file-access-from-files --window-size=1200,630
            --force-device-scale-factor=1 --screenshot=assets/og.png file://$PWD/assets/src/og.html */
@@ -42,13 +42,13 @@ svg{display:block}
   <circle cx="40" cy="520" r="20"/><circle cx="1166" cy="518" r="21"/>
  </g>
 
- <!-- tower on the hill -->
- <g stroke="#a3a9c2" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round">
-  <path d="M580 336 L600 222 L620 336"/>
-  <path d="M585 308 H615 M589 282 H611 M593 258 H607 M596 238 H604"/>
-  <path d="M585 308 L611 282 M615 308 L589 282 M589 282 L607 258 M611 282 L593 258"/>
-  <path d="M600 222 V188"/>
+ <!-- hilltop radio: a small Meshtastic node on a plain mast (not a tower), with a whip antenna and a solar panel -->
+ <g stroke-linecap="round">
+  <path d="M600 334 V216" stroke="#a3a9c2" stroke-width="4"/><path d="M590 334 H610" stroke="#a3a9c2" stroke-width="3.5"/>
+  <path d="M600 260 H609" stroke="#a3a9c2" stroke-width="2.4"/><path d="M609 248 L630 257 V275 L609 266 Z" fill="#2b3a66" stroke="#8a95bb" stroke-width="1.6"/>
+  <path d="M600 198 V160" stroke="#c9cde0" stroke-width="2.4"/>
  </g>
+ <text x="600" y="430" font-size="20" font-weight="500" fill="#c9cde0" text-anchor="middle">hilltop radio</text>
 
  <!-- houses: big left, small, small, big right -->
  <g>
@@ -83,9 +83,11 @@ svg{display:block}
  <g stroke="#a3a9c2" stroke-width="2.6" stroke-linecap="round"><path d="M190 366 V338"/><path d="M456 438 V414"/><path d="M744 438 V414"/><path d="M1010 366 V338"/></g>
  <g fill="#262939" stroke="#d6ccff" stroke-width="1.6">
   <rect x="180" y="352" width="20" height="14" rx="3"/><rect x="446" y="426" width="20" height="13" rx="3"/>
-  <rect x="590" y="200" width="20" height="14" rx="3"/>
+  <rect x="589" y="198" width="22" height="18" rx="3"/>
   <rect x="734" y="426" width="20" height="13" rx="3"/><rect x="1000" y="352" width="20" height="14" rx="3"/>
  </g>
+
+ <circle cx="605" cy="204" r="1.8" fill="#8fe3a8"/>
 
  <!-- the hops -->
  <g fill="none" stroke="#d6ccff" stroke-width="4" stroke-linecap="round" stroke-dasharray="1.5 12" marker-end="url(#arrow)">
