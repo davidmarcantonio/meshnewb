@@ -199,109 +199,45 @@
       <div class="examples">
         <figure>
           <svg class="scene" viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="sc-out-t" font-family="Inter, system-ui, sans-serif">
-  <title id="sc-out-t">A blackout at night. The houses are dark and the cell tower shows no service, but a battery radio in each house still passes a message to the next one.</title>
+  <title id="sc-out-t">A blackout. The houses are dark and the cell tower has no signal, but the battery radio in one house sends &quot;Everyone OK?&quot; to the radio in the next, which answers &quot;All good here.&quot;</title>
   <defs>
-    <linearGradient id="out-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c0f1f"/><stop offset="1" stop-color="#232642"/></linearGradient>
-    <linearGradient id="out-ground" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a221c"/><stop offset="1" stop-color="#0f1410"/></linearGradient>
-    <radialGradient id="out-glow"><stop offset="0" stop-color="#c9bdff" stop-opacity=".9"/><stop offset=".45" stop-color="#9184d9" stop-opacity=".3"/><stop offset="1" stop-color="#9184d9" stop-opacity="0"/></radialGradient>
+    <radialGradient id="out-glow"><stop offset="0" stop-color="#c9bdff" stop-opacity=".55"/><stop offset="1" stop-color="#9184d9" stop-opacity="0"/></radialGradient>
     <marker id="out-arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#c9bdff"/></marker>
     <clipPath id="out-clip"><rect width="320" height="200" rx="12"/></clipPath>
   </defs>
   <g clip-path="url(#out-clip)">
-    <rect width="320" height="200" fill="url(#out-sky)"/>
-    <g fill="#fff"><circle cx="30" cy="22" r="1" opacity=".6"/><circle cx="96" cy="40" r="1.2" opacity=".7"/><circle cx="210" cy="18" r="1" opacity=".6"/><circle cx="290" cy="44" r="1.1" opacity=".7"/><circle cx="250" cy="70" r=".8" opacity=".4"/></g>
-    <path d="M0 164 C80 158 240 160 320 162 V200 H0 Z" fill="url(#out-ground)"/>
-    <g stroke="#6b7088" stroke-width="2" fill="none" stroke-linecap="round"><path d="M150 166 L160 74 L170 166"/><path d="M152 146 H168 M154 124 H166 M156 102 H164"/><path d="M152 146 L166 124 M168 146 L154 124 M154 124 L164 102 M166 124 L156 102"/><path d="M160 74 V62"/><path d="M146 84 a16 16 0 0 1 0 -18 M174 84 a16 16 0 0 0 0 -18" opacity=".5"/></g>
-    <circle cx="186" cy="62" r="12" fill="#3a1c22" stroke="#e5484d" stroke-width="2.5"/><path d="M178 54 L194 70" stroke="#e5484d" stroke-width="2.5" stroke-linecap="round"/>
-    <g>
-      <rect x="24" y="118" width="72" height="50" fill="#2e2f3e"/><path d="M17 122 L60 90 L103 122 Z" fill="#2f2226"/>
-      <rect x="36" y="132" width="16" height="14" fill="#11131c"/><rect x="68" y="140" width="15" height="28" fill="#1a1416"/>
-      <rect x="40" y="136" width="7" height="6" rx="1" fill="#2a2d3d" stroke="#c9bdff" stroke-width=".8"/>
-    </g>
-    <g>
-      <rect x="224" y="118" width="72" height="50" fill="#2e2f3e"/><path d="M217 122 L260 90 L303 122 Z" fill="#2f2226"/>
-      <rect x="268" y="132" width="16" height="14" fill="#11131c"/><rect x="236" y="140" width="15" height="28" fill="#1a1416"/>
-      <rect x="273" y="136" width="7" height="6" rx="1" fill="#2a2d3d" stroke="#c9bdff" stroke-width=".8"/>
-    </g>
-    <g fill="url(#out-glow)"><circle cx="44" cy="139" r="16"/><circle cx="276" cy="139" r="16"/></g>
-    <path d="M50 128 Q 160 -6 268 128" fill="none" stroke="#c9bdff" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="1 6" marker-end="url(#out-arrow)"/>
-    <text x="160" y="189" text-anchor="middle" font-size="14" fill="#b3b7cc">no power, no cell service</text>
+    <rect width="320" height="200" fill="#1f2236"/>
+    <rect y="166" width="320" height="34" fill="#292d44"/><path d="M20 128 L58.0 98 L96 128 Z" fill="#2f3350"/><rect x="26" y="124" width="64" height="42" fill="#363b57"/><rect x="38" y="134" width="16" height="13" rx="1.5" fill="#15172a"/><rect x="66" y="144" width="13" height="22" rx="1.5" fill="#15172a"/><path d="M224 128 L262.0 98 L300 128 Z" fill="#2f3350"/><rect x="230" y="124" width="64" height="42" fill="#363b57"/><rect x="266" y="134" width="16" height="13" rx="1.5" fill="#15172a"/><rect x="240" y="144" width="13" height="22" rx="1.5" fill="#15172a"/><g stroke="#6b7088" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M150 166 L160 104 L170 166"/><path d="M153 148 H167 M156 126 H164"/></g><g transform="translate(147 82)"><path d="M3 16 v-3 M9 16 v-6 M15 16 v-9 M21 16 v-12" stroke="#6b7088" stroke-width="2.4" stroke-linecap="round"/><path d="M0 1 L25 17" stroke="#e5484d" stroke-width="2.2" stroke-linecap="round"/></g><circle cx="46" cy="140" r="11" fill="url(#out-glow)"/><rect x="42" y="137" width="8" height="6" rx="1.5" fill="#0d0e14" stroke="#c9bdff" stroke-width="1"/><circle cx="274" cy="140" r="11" fill="url(#out-glow)"/><rect x="270" y="137" width="8" height="6" rx="1.5" fill="#0d0e14" stroke="#c9bdff" stroke-width="1"/><path d="M52 132 Q 160.0 -16.0 268 132" fill="none" stroke="#c9bdff" stroke-width="2" stroke-linecap="round" stroke-dasharray="1 6" marker-end="url(#out-arrow)"/><g><path d="M22 14 h80 a10 10 0 0 1 10 10 v6 a10 10 0 0 1 -10 10 H47 l-7 8 l-7 -8 H22 a10 10 0 0 1 -10 -10 v-6 a10 10 0 0 1 10 -10 z" fill="#0d0e14" stroke="#4a4e63"/><text x="62.0" y="31.5" text-anchor="middle" font-size="12" font-weight="500" fill="#eef0f7">Everyone OK?</text></g><g><path d="M214 14 h84 a10 10 0 0 1 10 10 v6 a10 10 0 0 1 -10 10 H283 l-7 8 l-7 -8 H214 a10 10 0 0 1 -10 -10 v-6 a10 10 0 0 1 10 -10 z" fill="#6f62c4"/><text x="256.0" y="31.5" text-anchor="middle" font-size="12" font-weight="500" fill="#fff">All good here.</text></g>
   </g>
 </svg>
           <figcaption><b>When the power and cell service go out.</b> Radios run on batteries, so they keep passing messages from house to house.</figcaption>
         </figure>
         <figure>
           <svg class="scene" viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="sc-tr-t" font-family="Inter, system-ui, sans-serif">
-  <title id="sc-tr-t">Two hikers on opposite ridges, far from any cell tower. One phone shows no service, but their radios still pass a message across the valley: "At the lake. You?"</title>
+  <title id="sc-tr-t">Two hikers on far-apart ridges with no cell signal. One radio sends &quot;At the lake. You?&quot; across the valley, and the other answers &quot;Almost there.&quot;</title>
   <defs>
-    <linearGradient id="tr-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e59a6b"/><stop offset="1" stop-color="#f3d3a6"/></linearGradient>
-    <linearGradient id="tr-far" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8b7fa8"/><stop offset="1" stop-color="#a596b8"/></linearGradient>
-    <linearGradient id="tr-near" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4f6b52"/><stop offset="1" stop-color="#2f4433"/></linearGradient>
-    <marker id="tr-arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#3d3170"/></marker>
+    <radialGradient id="tr-glow"><stop offset="0" stop-color="#c9bdff" stop-opacity=".55"/><stop offset="1" stop-color="#9184d9" stop-opacity="0"/></radialGradient>
+    <marker id="tr-arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#c9bdff"/></marker>
     <clipPath id="tr-clip"><rect width="320" height="200" rx="12"/></clipPath>
   </defs>
   <g clip-path="url(#tr-clip)">
-    <rect width="320" height="200" fill="url(#tr-sky)"/>
-    <circle cx="160" cy="118" r="20" fill="#fbe6c2" opacity=".9"/>
-    <path d="M0 140 L50 96 L92 124 L140 80 L190 122 L236 88 L282 118 L320 100 V200 H0 Z" fill="url(#tr-far)"/>
-    <path d="M0 200 V120 C24 112 52 108 78 118 C104 128 120 160 150 176 C170 186 190 186 210 176 C238 160 252 124 278 114 C296 108 310 110 320 114 V200 Z" fill="url(#tr-near)"/>
-    <path d="M150 176 C170 186 190 186 210 176" fill="none" stroke="#8fb3c9" stroke-width="5" stroke-linecap="round" opacity=".8"/>
-    <g fill="#1f2a22"><path d="M18 122 l6 -16 l6 16 z"/><path d="M296 116 l5 -14 l5 14 z"/><path d="M106 140 l5 -13 l5 13 z"/></g>
-    <g fill="#24272f">
-      <circle cx="58" cy="94" r="4"/><path d="M53 100 h10 l2 14 h-14 z"/><path d="M54 114 l-2 9 h4 l2 -9 z M62 114 l2 9 h-4 l-2 -9 z"/><rect x="47" y="99" width="7" height="12" rx="2" fill="#6b4f3a"/>
-      <circle cx="262" cy="90" r="4"/><path d="M257 96 h10 l2 14 h-14 z"/><path d="M258 110 l-2 9 h4 l2 -9 z M266 110 l2 9 h-4 l-2 -9 z"/><rect x="268" y="95" width="7" height="12" rx="2" fill="#3a4e6b"/>
-    </g>
-    <rect x="63" y="99" width="5" height="7" rx="1" fill="#2a2d3d" stroke="#c9bdff" stroke-width=".8"/>
-    <rect x="252" y="95" width="5" height="7" rx="1" fill="#2a2d3d" stroke="#c9bdff" stroke-width=".8"/>
-    <path d="M70 92 Q 160 52 250 88" fill="none" stroke="#3d3170" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="1 6" marker-end="url(#tr-arrow)"/>
-    <g font-size="12" font-weight="500">
-      <path d="M112 22 h96 a9 9 0 0 1 9 9 v12 a9 9 0 0 1 -9 9 h-42 l-6 7 l-6 -7 h-42 a9 9 0 0 1 -9 -9 v-12 a9 9 0 0 1 9 -9 z" fill="#0d0e14"/>
-      <text x="160" y="41" text-anchor="middle" fill="#eef0f7">At the lake. You?</text>
-    </g>
-    <g transform="translate(14 14)"><rect width="74" height="20" rx="10" fill="#0d0e14" opacity=".8"/><path d="M10 14 v-2 M14 14 v-4 M18 14 v-6 M22 14 v-8" stroke="#6b7088" stroke-width="2" stroke-linecap="round"/><path d="M8 5 L24 15" stroke="#e5484d" stroke-width="1.8" stroke-linecap="round"/><text x="30" y="14" font-size="10" fill="#eef0f7">No Service</text></g>
-    <text x="160" y="196" text-anchor="middle" font-size="13" fill="#eef0f7">no cell signal out here</text>
+    <rect width="320" height="200" fill="#1f2236"/>
+    <rect y="166" width="320" height="34" fill="#292d44"/><path d="M0 166 L0 132 L40 112 L70 98 L104 120 L132 110 L160 140 L188 112 L218 122 L250 96 L284 116 L320 104 L320 166 Z" fill="#2f3350"/><path d="M0 166 L0 150 L44 132 L70 120 L110 146 L160 160 L210 146 L250 118 L282 136 L320 128 L320 166 Z" fill="#363b57"/><g fill="#4a5070"><circle cx="70" cy="98" r="3.6"/><path d="M66 103 h8 l1.5 10 h-11 z"/><path d="M66.5 113 l-1.5 7 h3 l1.5 -7 z M73.5 113 l1.5 7 h-3 l-1.5 -7 z"/></g><g fill="#4a5070"><circle cx="250" cy="96" r="3.6"/><path d="M246 101 h8 l1.5 10 h-11 z"/><path d="M246.5 111 l-1.5 7 h3 l1.5 -7 z M253.5 111 l1.5 7 h-3 l-1.5 -7 z"/></g><g transform="translate(147 120)"><path d="M3 16 v-3 M9 16 v-6 M15 16 v-9 M21 16 v-12" stroke="#6b7088" stroke-width="2.4" stroke-linecap="round"/><path d="M0 1 L25 17" stroke="#e5484d" stroke-width="2.2" stroke-linecap="round"/></g><circle cx="78" cy="104" r="11" fill="url(#tr-glow)"/><rect x="74" y="101" width="8" height="6" rx="1.5" fill="#0d0e14" stroke="#c9bdff" stroke-width="1"/><circle cx="242" cy="102" r="11" fill="url(#tr-glow)"/><rect x="238" y="99" width="8" height="6" rx="1.5" fill="#0d0e14" stroke="#c9bdff" stroke-width="1"/><path d="M84 98 Q 160.0 27.0 236 96" fill="none" stroke="#c9bdff" stroke-width="2" stroke-linecap="round" stroke-dasharray="1 6" marker-end="url(#tr-arrow)"/><g><path d="M22 14 h96 a10 10 0 0 1 10 10 v6 a10 10 0 0 1 -10 10 H79 l-7 8 l-7 -8 H22 a10 10 0 0 1 -10 -10 v-6 a10 10 0 0 1 10 -10 z" fill="#0d0e14" stroke="#4a4e63"/><text x="70.0" y="31.5" text-anchor="middle" font-size="12" font-weight="500" fill="#eef0f7">At the lake. You?</text></g><g><path d="M222 14 h76 a10 10 0 0 1 10 10 v6 a10 10 0 0 1 -10 10 H253 l-7 8 l-7 -8 H222 a10 10 0 0 1 -10 -10 v-6 a10 10 0 0 1 10 -10 z" fill="#6f62c4"/><text x="260.0" y="31.5" text-anchor="middle" font-size="12" font-weight="500" fill="#fff">Almost there.</text></g>
   </g>
 </svg>
           <figcaption><b>On the trail, past the last bar of signal.</b> Hiking, camping or traveling where phones don't work, your group can still check in and say where they are.</figcaption>
         </figure>
         <figure>
           <svg class="scene" viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="sc-nb-t" font-family="Inter, system-ui, sans-serif">
-  <title id="sc-nb-t">A street of houses and apartments, each with a small radio in a window. Above them, neighbors chat on the local channel: "Farmers market moved to Elm St." "Anyone have a ladder I can borrow?" "Yes, I'm two doors down."</title>
+  <title id="sc-nb-t">A street of houses and apartments with a radio in each. A neighbor asks &quot;Anyone have a ladder?&quot; and the message hops house to house until someone answers &quot;Two doors down.&quot;</title>
   <defs>
-    <linearGradient id="nb-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6c9bd2"/><stop offset="1" stop-color="#cfe0f2"/></linearGradient>
+    <radialGradient id="nb-glow"><stop offset="0" stop-color="#c9bdff" stop-opacity=".55"/><stop offset="1" stop-color="#9184d9" stop-opacity="0"/></radialGradient>
+    <marker id="nb-arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#c9bdff"/></marker>
     <clipPath id="nb-clip"><rect width="320" height="200" rx="12"/></clipPath>
   </defs>
   <g clip-path="url(#nb-clip)">
-    <rect width="320" height="200" fill="url(#nb-sky)"/>
-    <rect x="0" y="176" width="320" height="24" fill="#5a5f6e"/><path d="M0 186 H320" stroke="#c9cbd3" stroke-width="1.5" stroke-dasharray="10 8"/>
-    <rect x="0" y="170" width="320" height="6" fill="#8d919c"/>
-    <g>
-      <rect x="10" y="132" width="58" height="38" fill="#d8b48a"/><path d="M4 136 L39 112 L74 136 Z" fill="#8a4b3c"/>
-      <rect x="20" y="144" width="12" height="11" fill="#2a3346"/><rect x="46" y="148" width="12" height="22" fill="#5b3a2c"/>
-      <rect x="23" y="147" width="6" height="5" rx="1" fill="#2a2d3d" stroke="#c9bdff" stroke-width=".8"/>
-    </g>
-    <g>
-      <rect x="84" y="104" width="66" height="66" fill="#b9c3cf"/>
-      <g fill="#2a3346"><rect x="92" y="112" width="12" height="11"/><rect x="112" y="112" width="12" height="11"/><rect x="132" y="112" width="12" height="11"/><rect x="92" y="132" width="12" height="11"/><rect x="132" y="132" width="12" height="11"/><rect x="92" y="152" width="12" height="11"/><rect x="132" y="152" width="12" height="11"/></g>
-      <rect x="112" y="150" width="12" height="20" fill="#3d4152"/>
-      <rect x="115" y="114" width="6" height="5" rx="1" fill="#2a2d3d" stroke="#c9bdff" stroke-width=".8"/>
-    </g>
-    <g>
-      <rect x="166" y="128" width="58" height="42" fill="#9fb59a"/><path d="M160 132 L195 106 L230 132 Z" fill="#46505f"/>
-      <rect x="176" y="140" width="12" height="11" fill="#2a3346"/><rect x="202" y="146" width="12" height="24" fill="#6b4f3a"/>
-      <rect x="179" y="143" width="6" height="5" rx="1" fill="#2a2d3d" stroke="#c9bdff" stroke-width=".8"/>
-    </g>
-    <g>
-      <rect x="240" y="124" width="70" height="46" fill="#e2d6bf"/><path d="M234 128 L275 100 L316 128 Z" fill="#5d5294"/>
-      <rect x="250" y="138" width="12" height="11" fill="#2a3346"/><rect x="288" y="138" width="12" height="11" fill="#2a3346"/><rect x="269" y="146" width="12" height="24" fill="#5b3a2c"/>
-      <rect x="291" y="141" width="6" height="5" rx="1" fill="#2a2d3d" stroke="#c9bdff" stroke-width=".8"/>
-    </g>
-    <g font-size="11" font-weight="500">
-      <rect x="10" y="14" width="200" height="22" rx="10" fill="#0d0e14"/><text x="20" y="29" fill="#eef0f7">Farmers market moved to Elm St.</text>
-      <rect x="88" y="42" width="222" height="22" rx="10" fill="#0d0e14"/><text x="98" y="57" fill="#eef0f7">Anyone have a ladder I can borrow?</text>
-      <rect x="150" y="70" width="160" height="22" rx="10" fill="#6f62c4"/><text x="160" y="85" fill="#fff">Yes, I'm two doors down.</text>
-    </g>
-    <g fill="none" stroke="#3d3170" stroke-width="1.6" stroke-dasharray="1 5" stroke-linecap="round"><path d="M26 144 Q 70 70 118 112"/><path d="M118 112 Q 150 80 182 140"/><path d="M182 140 Q 238 84 294 138"/></g>
+    <rect width="320" height="200" fill="#1f2236"/>
+    <rect y="166" width="320" height="34" fill="#292d44"/><path d="M10 128 L44.0 98 L78 128 Z" fill="#2f3350"/><rect x="16" y="124" width="56" height="42" fill="#363b57"/><rect x="24" y="134" width="16" height="13" rx="1.5" fill="#15172a"/><rect x="52" y="144" width="13" height="22" rx="1.5" fill="#15172a"/><rect x="96" y="102" width="52" height="64" fill="#363b57"/><rect x="104" y="112" width="11" height="10" rx="1.5" fill="#15172a"/><rect x="104" y="130" width="11" height="10" rx="1.5" fill="#15172a"/><rect x="118" y="112" width="11" height="10" rx="1.5" fill="#15172a"/><rect x="118" y="130" width="11" height="10" rx="1.5" fill="#15172a"/><rect x="132" y="112" width="11" height="10" rx="1.5" fill="#15172a"/><rect x="132" y="130" width="11" height="10" rx="1.5" fill="#15172a"/><rect x="116" y="148" width="13" height="18" rx="1.5" fill="#15172a"/><path d="M164 128 L198.0 98 L232 128 Z" fill="#2f3350"/><rect x="170" y="124" width="56" height="42" fill="#363b57"/><rect x="178" y="134" width="16" height="13" rx="1.5" fill="#15172a"/><rect x="206" y="144" width="13" height="22" rx="1.5" fill="#15172a"/><path d="M240 128 L275.0 98 L310 128 Z" fill="#2f3350"/><rect x="246" y="124" width="58" height="42" fill="#363b57"/><rect x="282" y="134" width="16" height="13" rx="1.5" fill="#15172a"/><rect x="254" y="144" width="13" height="22" rx="1.5" fill="#15172a"/><circle cx="32" cy="140" r="11" fill="url(#nb-glow)"/><rect x="28" y="137" width="8" height="6" rx="1.5" fill="#0d0e14" stroke="#c9bdff" stroke-width="1"/><circle cx="123" cy="117" r="11" fill="url(#nb-glow)"/><rect x="119" y="114" width="8" height="6" rx="1.5" fill="#0d0e14" stroke="#c9bdff" stroke-width="1"/><circle cx="186" cy="140" r="11" fill="url(#nb-glow)"/><rect x="182" y="137" width="8" height="6" rx="1.5" fill="#0d0e14" stroke="#c9bdff" stroke-width="1"/><circle cx="290" cy="140" r="11" fill="url(#nb-glow)"/><rect x="286" y="137" width="8" height="6" rx="1.5" fill="#0d0e14" stroke="#c9bdff" stroke-width="1"/><path d="M38 134 Q 77.5 68.5 117 113" fill="none" stroke="#c9bdff" stroke-width="2" stroke-linecap="round" stroke-dasharray="1 6" marker-end="url(#nb-arrow)"/><path d="M129 113 Q 154.5 60.5 180 134" fill="none" stroke="#c9bdff" stroke-width="2" stroke-linecap="round" stroke-dasharray="1 6" marker-end="url(#nb-arrow)"/><path d="M192 134 Q 238.0 74.0 284 134" fill="none" stroke="#c9bdff" stroke-width="2" stroke-linecap="round" stroke-dasharray="1 6" marker-end="url(#nb-arrow)"/><g><path d="M22 14 h120 a10 10 0 0 1 10 10 v6 a10 10 0 0 1 -10 10 H41 l-7 8 l-7 -8 H22 a10 10 0 0 1 -10 -10 v-6 a10 10 0 0 1 10 -10 z" fill="#0d0e14" stroke="#4a4e63"/><text x="82.0" y="31.5" text-anchor="middle" font-size="12" font-weight="500" fill="#eef0f7">Anyone have a ladder?</text></g><g><path d="M210 14 h88 a10 10 0 0 1 10 10 v6 a10 10 0 0 1 -10 10 H295 l-7 8 l-7 -8 H210 a10 10 0 0 1 -10 -10 v-6 a10 10 0 0 1 10 -10 z" fill="#6f62c4"/><text x="254.0" y="31.5" text-anchor="middle" font-size="12" font-weight="500" fill="#fff">Two doors down.</text></g>
   </g>
 </svg>
           <figcaption><b>Talking with your neighbors.</b> Join your area's local mesh to share news, ask for a hand, or just say hello to people nearby.</figcaption>
