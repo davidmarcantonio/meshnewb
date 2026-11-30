@@ -14,7 +14,7 @@
     "@fontsource/inter": "5.3.0",
     "@fontsource/jetbrains-mono": "5.3.0",
     "@meshtastic/core": "2.6.7",
-    "esptool-js": "0.5.7",
+    "esptool-js": "0.7.1",
     "qrcode-generator": "1.4.4"
   },
   "private": true,
