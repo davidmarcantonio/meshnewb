@@ -342,27 +342,11 @@ body[data-page="use"] ul.plain b { color: var(--text); font-weight: 500; }
 }
 
 /* ===== What is Meshtastic? (about tab): drawings, the radio list and the flyers. ===== */
-.art { display: block; width: 100%; height: auto; margin: 4px 0 8px; fill: none; stroke-linecap: round; stroke-linejoin: round; }
-.art .ink { stroke: var(--text-2); stroke-width: 2; fill: none; }
-.art .soft { fill: var(--tint); }
-.art .fillbg { fill: var(--bg); }
-.art .dark { fill: #0c0d16; }
-.art .acc { fill: var(--accent); stroke: none; }
-.art .hop { stroke: var(--accent); stroke-width: 3; stroke-dasharray: 2 9; fill: none; }
-.art .bt { stroke: var(--muted); stroke-width: 2; stroke-dasharray: 1 6; fill: none; }
-.art .mast { stroke: var(--accent); stroke-width: 3; }
-.art .no { stroke: var(--err); stroke-width: 3; }
-.art .ring { fill: rgba(145, 132, 217, .12); stroke: var(--accent); stroke-width: 1.5; }
-.art .reach { fill: rgba(145, 132, 217, .10); stroke: var(--accent-deep); stroke-width: 1.5; stroke-dasharray: 4 5; }
-.art .dim { fill: var(--muted); }
-.art .lock rect { fill: var(--bg); }
-.art .bubble-me { fill: #0c0d16; stroke: var(--border); }
-.art .bubble-them { fill: var(--accent-deep); }
-.art text { font: 400 13px var(--font); fill: var(--hint); stroke: none; }
-.art text.on-bubble { font-size: 15px; font-weight: 500; fill: var(--text); }
-.art.wide { max-width: 760px; }
+.scene { display: block; width: 100%; height: auto; margin: 4px 0 12px; border-radius: 12px; }
+.examples .scene { margin: 0 0 10px; border-radius: 8px; }
 .examples { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-.examples figure { margin: 0; border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg); padding: 10px 12px 12px; }
+.examples figure { margin: 0; border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg); padding: 8px 8px 12px; }
+.examples figcaption { padding: 0 4px; }
 .examples figcaption { font-size: 13px; color: var(--text-2); }
 .examples figcaption b, .is b, .isnt b { color: var(--text); font-weight: 500; }
 ul.is li::marker { color: var(--ok); }
