@@ -25,7 +25,7 @@ concurrency:
 
 env:
   PRESETS_REPO: davidmarcantonio/meshtastic-us-presets
-  SITE: https://mesh.marcantonio.me
+  SITE: https://meshnewb.com
 
 jobs:
   plan:
