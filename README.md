@@ -11,7 +11,7 @@ Live at https://meshnewb.com:
 - **See how a radio is set** reads a plugged-in radio and shows how it is set: board, firmware (and whether it is out of date), region and preset, channels, Bluetooth, WiFi, MQTT. It is read-only and sends the radio no settings. Channel keys, WiFi passwords, Bluetooth PINs and admin keys are never displayed, only whether one is set.
 
 - **Use your radio** is for after setup: how to message a private channel and one person in the Meshtastic phone app, what the delivery line under a message means, and a pretend phone to practice on (`src/practice.js`). It talks to no radio and makes no requests, and, with What is Meshtastic?, one of the two tabs that are useful on a phone.
-- **What is Meshtastic?** (`/about/`) is for people who don't have a radio yet: what it is and isn't, drawings of how a message travels, a short list of radios people use, and two printable US Letter flyers (`assets/flyers/`, rendered by `node assets/flyers/render.mjs`) whose QR code lands on this tab. No requests, no cable.
+- **What is Meshtastic?** (`/about/`) is for people who don't have a radio yet: what it is and isn't, drawings of how a message travels, a short list of radios people use, and two printable US Letter flyers (`assets/flyers/`, rendered by `node assets/flyers/render.mjs`, which also draws the neighborhood maps) whose QR code lands on this tab. No requests, no cable.
 
 All six addresses are built from one commit and share `app.js`. Unofficial. Not affiliated with Meshtastic LLC.
 

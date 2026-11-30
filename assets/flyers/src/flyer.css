@@ -1,23 +1,27 @@
-/* Shared print styles for the MeshNewb flyers. US Letter, black-and-white friendly: white paper, dark ink, one purple. */
-@font-face { font-family: Inter; font-weight: 400; src: url(../../../node_modules/@fontsource/inter/files/inter-latin-400-normal.woff2); }
-@font-face { font-family: Inter; font-weight: 500; src: url(../../../node_modules/@fontsource/inter/files/inter-latin-500-normal.woff2); }
-@font-face { font-family: Inter; font-weight: 700; src: url(../../../node_modules/@fontsource/inter/files/inter-latin-700-normal.woff2); }
-@font-face { font-family: Inter; font-weight: 800; src: url(../../../node_modules/@fontsource/inter/files/inter-latin-800-normal.woff2); }
-@font-face { font-family: JBM; src: url(../../../node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-400-normal.woff2); }
+/* Shared print styles for the MeshNewb flyers. US Letter, made for a home printer and a corkboard:
+   white paper, black ink for anything that must survive a black-and-white copy, MeshNewb purple for the message path.
+   Big Shoulders Display (a civic-signage face) for headlines, Public Sans for reading text. */
+@font-face { font-family: Shoulders; font-weight: 800; src: url(../../../node_modules/@fontsource/big-shoulders-display/files/big-shoulders-display-latin-800-normal.woff2); }
+@font-face { font-family: Shoulders; font-weight: 900; src: url(../../../node_modules/@fontsource/big-shoulders-display/files/big-shoulders-display-latin-900-normal.woff2); }
+@font-face { font-family: "Public Sans"; font-weight: 400; src: url(../../../node_modules/@fontsource/public-sans/files/public-sans-latin-400-normal.woff2); }
+@font-face { font-family: "Public Sans"; font-weight: 600; src: url(../../../node_modules/@fontsource/public-sans/files/public-sans-latin-600-normal.woff2); }
+@font-face { font-family: "Public Sans"; font-weight: 800; src: url(../../../node_modules/@fontsource/public-sans/files/public-sans-latin-800-normal.woff2); }
 @page { size: 8.5in 11in; margin: 0; }
-:root { --ink: #161826; --ink-2: #3a3d4c; --muted: #6b6f82; --accent: #5d5294; --tint: #efedf9; --line: #cfcde0; }
+:root { --ink: #000; --ink-2: #33313d; --muted: #5f5c6e; --accent: #5d5294; --lot: #dcdae6; --m: 0.55in; }
 * { box-sizing: border-box; }
 html, body { margin: 0; }
-body { width: 8.5in; height: 11in; overflow: hidden; font-family: Inter; color: var(--ink); background: #fff;
-  -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-.page { position: relative; width: 8.5in; height: 11in; overflow: hidden; padding: 0.55in 0.6in 0.5in; display: flex; flex-direction: column; }
-.eyebrow { font: 400 11pt/1 JBM; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
-h1 { font-weight: 800; letter-spacing: -.035em; line-height: .98; margin: 0; }
-h1 em { font-style: normal; color: var(--accent); }
-.lede { font-size: 15pt; line-height: 1.4; color: var(--ink-2); margin: 0; }
+body { width: 8.5in; height: 11in; overflow: hidden; font: 400 12pt/1.45 "Public Sans"; color: var(--ink); background: #fff;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact; font-kerning: normal; }
+.page { position: relative; width: 8.5in; height: 11in; overflow: hidden; display: flex; flex-direction: column; }
+.pad { padding: 0 var(--m); }
+h1, h2, .display { font-family: Shoulders; font-weight: 900; line-height: .86; letter-spacing: -.005em; text-transform: uppercase; margin: 0; }
+p { margin: 0; }
+.lede { font-size: 13.5pt; line-height: 1.42; color: var(--ink-2); }
+.lede b { color: var(--ink); font-weight: 600; }
+.map svg { display: block; width: 100%; height: auto; }
 .qr svg { display: block; width: 100%; height: auto; }
-.url { font: 400 13pt/1.2 JBM; color: var(--ink); letter-spacing: .01em; }
-.fine { font-size: 8.5pt; line-height: 1.35; color: var(--muted); }
-.fine b { color: var(--ink-2); font-weight: 500; }
-.brand { font-weight: 700; letter-spacing: -.02em; }
-.brand i { font-style: normal; color: var(--accent); }
+.url { font-family: Shoulders; font-weight: 800; letter-spacing: .02em; }
+.fine { font-size: 8pt; line-height: 1.4; color: var(--muted); }
+.fine b { color: var(--ink-2); font-weight: 600; }
+.mark { font-family: Shoulders; font-weight: 900; font-size: 20pt; line-height: 1; letter-spacing: .01em; white-space: nowrap; }
+.mark i { font-style: normal; color: var(--accent); }
