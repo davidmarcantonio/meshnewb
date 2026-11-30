@@ -5,7 +5,7 @@
 h1 { font-size: 50pt; margin-top: 14pt; }
 .lede { margin-top: 12pt; max-width: 6.9in; font-size: 13.5pt; }
 .scene { margin: 12pt -0.05in 0; }
-.scene svg { display: block; width: 100%; height: auto; }
+.scene svg { display: block; width: 100%; height: auto; border-radius: 10pt; }
 .facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12pt; margin-top: 10pt; }
 .fact { border-top: 3pt solid var(--accent); padding-top: 8pt; }
 .fact b { display: block; font-size: 14pt; font-weight: 700; letter-spacing: -.01em; }
@@ -24,35 +24,84 @@ h1 { font-size: 50pt; margin-top: 14pt; }
   <p class="lede">Small, cheap <b>Meshtastic</b> radios pass text messages from one radio to the next across town. No cell towers, no internet, no subscription. Your phone talks to your radio; your radio talks to everyone else's.</p>
 
   <div class="scene">
-    <svg viewBox="0 0 760 250" fill="none" font-family="Inter" aria-label="Two phones texting through a chain of radios on houses and a hill">
-      <!-- ground and hill -->
-      <path d="M0 214 H760" stroke="#161826" stroke-width="2"/>
-      <path d="M300 214 C340 120 420 120 460 214" fill="#efedf9" stroke="#161826" stroke-width="2"/>
-      <!-- radio hops -->
-      <g stroke="#5d5294" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round">
-        <path d="M128 118 Q 210 40 290 132"/>
-        <path d="M290 132 Q 335 70 380 104"/>
-        <path d="M380 104 Q 425 70 470 132"/>
-        <path d="M470 132 Q 550 40 632 118"/>
-      </g>
-      <!-- houses -->
-      <g stroke="#161826" stroke-width="2" fill="#fff" stroke-linejoin="round">
-        <path d="M88 214 V150 L128 120 L168 150 V214 Z"/><rect x="117" y="182" width="22" height="32"/>
-        <path d="M254 214 V162 L290 134 L326 162 V214" fill="none"/>
-        <path d="M434 214 V162 L470 134 L506 162 V214" fill="none"/>
-        <path d="M592 214 V150 L632 120 L672 150 V214 Z"/><rect x="621" y="182" width="22" height="32"/>
-      </g>
-      <!-- radios -->
-      <g fill="#5d5294"><circle cx="128" cy="118" r="7"/><circle cx="290" cy="132" r="7"/><circle cx="380" cy="104" r="9"/><circle cx="470" cy="132" r="7"/><circle cx="632" cy="118" r="7"/></g>
-      <path d="M380 95 V78" stroke="#5d5294" stroke-width="3" stroke-linecap="round"/>
-      <text x="380" y="238" text-anchor="middle" font-size="13" fill="#6b6f82">a radio on a hill reaches farther</text>
-      <!-- phones and messages -->
-      <g stroke="#161826" stroke-width="2" fill="#fff"><rect x="14" y="40" width="40" height="70" rx="7"/><rect x="706" y="40" width="40" height="70" rx="7"/></g>
-      <g fill="#161826" font-size="15" font-weight="500">
-        <rect x="58" y="10" width="150" height="34" rx="10" fill="#161826"/><text x="70" y="32" fill="#fff">Everyone OK?</text>
-        <rect x="560" y="10" width="150" height="34" rx="10" fill="#5d5294"/><text x="572" y="32" fill="#fff">All good here.</text>
-      </g>
-    </svg>
+    <svg viewBox="0 0 760 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="sc-hop-t" font-family="Inter, system-ui, sans-serif">
+  <title id="sc-hop-t">At dusk, a phone sends "Everyone OK?" over Bluetooth to a small radio on a house. The message hops from radio to radio, across rooftops and a radio tower on a hill, to a house across town, where another phone answers "All good here."</title>
+  <defs>
+    <linearGradient id="hop-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#151a33"/><stop offset=".55" stop-color="#352c58"/><stop offset="1" stop-color="#7a5476"/></linearGradient>
+    <linearGradient id="hop-far" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3560"/><stop offset="1" stop-color="#262443"/></linearGradient>
+    <linearGradient id="hop-hill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2e4236"/><stop offset="1" stop-color="#172219"/></linearGradient>
+    <linearGradient id="hop-ground" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f2b22"/><stop offset="1" stop-color="#121813"/></linearGradient>
+    <linearGradient id="hop-wall" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4a4a60"/><stop offset="1" stop-color="#383849"/></linearGradient>
+    <linearGradient id="hop-roof" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a3a3f"/><stop offset="1" stop-color="#3b2629"/></linearGradient>
+    <linearGradient id="hop-screen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#20243a"/><stop offset="1" stop-color="#151827"/></linearGradient>
+    <radialGradient id="hop-glow"><stop offset="0" stop-color="#c9bdff" stop-opacity=".85"/><stop offset=".4" stop-color="#9184d9" stop-opacity=".35"/><stop offset="1" stop-color="#9184d9" stop-opacity="0"/></radialGradient>
+    <radialGradient id="hop-win"><stop offset="0" stop-color="#ffe3a3"/><stop offset="1" stop-color="#f0a94b"/></radialGradient>
+    <marker id="hop-arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#c9bdff"/></marker>
+    <clipPath id="hop-clip"><rect width="760" height="320" rx="14"/></clipPath>
+  </defs>
+  <g clip-path="url(#hop-clip)">
+    <rect width="760" height="320" fill="url(#hop-sky)"/>
+    <g fill="#fff"><circle cx="40" cy="28" r="1.2" opacity=".7"/><circle cx="160" cy="54" r="1" opacity=".5"/><circle cx="250" cy="22" r="1.4" opacity=".8"/><circle cx="330" cy="60" r=".9" opacity=".5"/><circle cx="455" cy="30" r="1.2" opacity=".7"/><circle cx="520" cy="66" r="1" opacity=".5"/><circle cx="610" cy="24" r="1.3" opacity=".7"/><circle cx="728" cy="52" r="1" opacity=".6"/><circle cx="690" cy="96" r=".8" opacity=".4"/><circle cx="96" cy="88" r=".8" opacity=".4"/></g>
+    <circle cx="548" cy="44" r="14" fill="#f4ecd6" opacity=".9"/><circle cx="554" cy="39" r="13" fill="#2b2550" opacity=".6"/>
+    <path d="M0 224 C70 196 150 206 230 194 C300 184 340 200 410 190 C500 178 580 204 660 192 C710 186 740 194 760 192 V320 H0 Z" fill="url(#hop-far)"/>
+    <path d="M232 320 C280 262 330 170 380 158 C430 170 480 262 528 320 Z" fill="url(#hop-hill)"/>
+    <g stroke="#9aa0b8" stroke-width="2" fill="none" stroke-linecap="round"><path d="M368 162 L380 96 L392 162"/><path d="M371 146 H389 M373 132 H387 M375 118 H385 M377 106 H383"/><path d="M371 146 L387 132 M389 146 L373 132 M373 132 L385 118 M387 132 L375 118"/><path d="M380 96 V74"/></g>
+    <rect x="374" y="98" width="12" height="9" rx="2" fill="#2a2d3d" stroke="#c9bdff" stroke-width="1"/>
+    <path d="M0 262 C120 254 240 258 380 256 C520 254 640 260 760 256 V320 H0 Z" fill="url(#hop-ground)"/>
+    <g fill="#1a2a1f"><circle cx="196" cy="236" r="16"/><circle cx="210" cy="226" r="14"/><circle cx="222" cy="240" r="13"/><circle cx="548" cy="238" r="15"/><circle cx="560" cy="226" r="13"/><circle cx="574" cy="240" r="14"/><circle cx="30" cy="244" r="12"/><circle cx="738" cy="242" r="13"/></g>
+    <g fill="#2a1d16"><rect x="207" y="248" width="4" height="14"/><rect x="559" y="248" width="4" height="14"/></g>
+    <g id="hop-house-l">
+      <rect x="86" y="200" width="86" height="62" fill="url(#hop-wall)"/>
+      <path d="M78 204 L129 164 L180 204 Z" fill="url(#hop-roof)"/>
+      <rect x="150" y="170" width="10" height="20" fill="#3b2629"/>
+      <rect x="98" y="214" width="20" height="18" rx="1" fill="url(#hop-win)"/><path d="M108 214 V232 M98 223 H118" stroke="#6a4a2a" stroke-width="1.5"/>
+      <rect x="140" y="226" width="18" height="36" rx="1" fill="#2a1c19"/><circle cx="154" cy="245" r="1.3" fill="#c9a46a"/>
+    </g>
+    <g>
+      <rect x="250" y="216" width="64" height="46" fill="#3c3c50"/>
+      <path d="M243 219 L282 190 L321 219 Z" fill="#4b2f34"/>
+      <rect x="260" y="228" width="15" height="14" fill="url(#hop-win)"/><rect x="290" y="228" width="15" height="14" fill="#2a2d3d"/>
+    </g>
+    <g>
+      <rect x="446" y="216" width="64" height="46" fill="#3c3c50"/>
+      <path d="M439 219 L478 190 L517 219 Z" fill="#4b2f34"/>
+      <rect x="456" y="228" width="15" height="14" fill="#2a2d3d"/><rect x="486" y="228" width="15" height="14" fill="url(#hop-win)"/>
+    </g>
+    <g>
+      <rect x="588" y="200" width="86" height="62" fill="url(#hop-wall)"/>
+      <path d="M580 204 L631 164 L682 204 Z" fill="url(#hop-roof)"/>
+      <rect x="600" y="170" width="10" height="20" fill="#3b2629"/>
+      <rect x="642" y="214" width="20" height="18" rx="1" fill="url(#hop-win)"/><path d="M652 214 V232 M642 223 H662" stroke="#6a4a2a" stroke-width="1.5"/>
+      <rect x="602" y="226" width="18" height="36" rx="1" fill="#2a1c19"/><circle cx="606" cy="245" r="1.3" fill="#c9a46a"/>
+    </g>
+    <g fill="url(#hop-glow)"><circle cx="129" cy="152" r="22"/><circle cx="282" cy="180" r="20"/><circle cx="380" cy="94" r="28"/><circle cx="478" cy="180" r="20"/><circle cx="631" cy="152" r="22"/></g>
+    <g stroke="#9aa0b8" stroke-width="1.6" stroke-linecap="round"><path d="M129 162 V146"/><path d="M282 188 V174"/><path d="M478 188 V174"/><path d="M631 162 V146"/></g>
+    <g fill="#2a2d3d" stroke="#c9bdff" stroke-width="1"><rect x="123" y="158" width="12" height="9" rx="2"/><rect x="276" y="185" width="12" height="8" rx="2"/><rect x="472" y="185" width="12" height="8" rx="2"/><rect x="625" y="158" width="12" height="9" rx="2"/></g>
+    <g fill="none" stroke="#c9bdff" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="1 7" marker-end="url(#hop-arrow)">
+      <path d="M136 144 Q 205 92 274 172"/><path d="M290 172 Q 330 108 370 96"/><path d="M390 96 Q 430 108 470 172"/><path d="M486 172 Q 555 92 624 144"/>
+    </g>
+    <g>
+      <rect x="16" y="96" width="50" height="96" rx="9" fill="#0d0e14" stroke="#5b5f74" stroke-width="1.5"/>
+      <rect x="20" y="104" width="42" height="80" rx="5" fill="url(#hop-screen)"/>
+      <rect x="35" y="99" width="12" height="2.5" rx="1.2" fill="#2c2f3e"/>
+      <rect x="27" y="150" width="31" height="9" rx="4.5" fill="#6f62c4"/><rect x="24" y="137" width="24" height="9" rx="4.5" fill="#3a3e55"/>
+    </g>
+    <g>
+      <rect x="694" y="96" width="50" height="96" rx="9" fill="#0d0e14" stroke="#5b5f74" stroke-width="1.5"/>
+      <rect x="698" y="104" width="42" height="80" rx="5" fill="url(#hop-screen)"/>
+      <rect x="713" y="99" width="12" height="2.5" rx="1.2" fill="#2c2f3e"/>
+      <rect x="702" y="137" width="30" height="9" rx="4.5" fill="#3a3e55"/><rect x="709" y="150" width="27" height="9" rx="4.5" fill="#6f62c4"/>
+    </g>
+    <g fill="none" stroke="#8f96b3" stroke-width="1.6" stroke-dasharray="1 5" stroke-linecap="round"><path d="M68 150 Q 98 150 120 160"/><path d="M692 150 Q 662 150 640 160"/></g>
+    <g font-size="15" font-weight="500">
+      <path d="M22 56 h126 a10 10 0 0 1 10 10 v16 a10 10 0 0 1 -10 10 h-96 l-12 10 v-10 h-18 a10 10 0 0 1 -10 -10 v-16 a10 10 0 0 1 10 -10 z" fill="#0d0e14" stroke="#4a4e63"/>
+      <text x="36" y="79" fill="#eef0f7">Everyone OK?</text>
+      <path d="M612 56 h126 a10 10 0 0 1 10 10 v16 a10 10 0 0 1 -10 10 h-18 v10 l-12 -10 h-96 a10 10 0 0 1 -10 -10 v-16 a10 10 0 0 1 10 -10 z" fill="#6f62c4"/>
+      <text x="626" y="79" fill="#fff">All good here.</text>
+    </g>
+    <g font-size="12" fill="#c9cde0"><text x="70" y="140">Bluetooth</text><text x="380" y="298" text-anchor="middle">each radio passes the message along</text></g>
+  </g>
+</svg>
   </div>
 
   <div class="facts">

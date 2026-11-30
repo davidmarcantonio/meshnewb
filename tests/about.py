@@ -1,6 +1,6 @@
 # "What is Meshtastic?" tab (/about/), where the printed flyers' QR code lands. Run after build.
 # The rules under test: it opens on its own tab, sends no request off the site, trips no Content-Security-Policy rule
-# (the drawings are styled from app.css, not inline), fits a phone without sideways scrolling, and the flyers it links are there.
+# (the drawings use SVG attributes and app.css classes, no inline style), fits a phone without sideways scrolling, and the flyers it links are there.
 import subprocess, time
 from playwright.sync_api import sync_playwright
 srv = subprocess.Popen(["python3","-m","http.server","8772","--directory","dist"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); time.sleep(1)
@@ -20,7 +20,7 @@ try:
     assert pg.get_attribute(".pagetabs [aria-selected=true]", "data-tab") == "about"
     assert pg.is_hidden("#prereq") and pg.is_hidden(".privacy-teaser") and pg.is_hidden("#btn-go")
     assert pg.locator("section[data-only~=about]:visible").count() == 5
-    assert pg.locator("section[data-only~=about] svg.art title").count() == 4, "every drawing is described"
+    assert pg.locator("section[data-only~=about] svg.scene title").count() == 4, "every drawing is described"
     assert pg.locator("table.radios tr").count() == 5
     assert not pg.ext, pg.ext
     assert not pg.errs and not pg.csp, (pg.errs, pg.csp)
@@ -29,7 +29,7 @@ try:
     # flyers: linked PDFs and previews exist and are what they say
     for f in ["a", "b"]:
       r = pg.request.get(f"{URL}/flyers/meshnewb-flyer-{f}.pdf"); assert r.ok and r.body()[:5] == b"%PDF-", f
-      assert pg.evaluate(f"document.querySelector('img[src$=\"meshnewb-flyer-{f}.png\"]').naturalWidth") == 408
+      assert pg.evaluate(f"document.querySelector('img[src$=\"meshnewb-flyer-{f}.png\"]').naturalWidth") == 816
     print("flyers are served")
 
     # links out of the tab switch tabs in place

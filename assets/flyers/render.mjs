@@ -22,8 +22,8 @@ for (const name of ["a", "b"]) {
   writeFileSync(tmp, html);
   const common = [ "--headless=new", "--no-sandbox", "--disable-gpu", "--hide-scrollbars", "--allow-file-access-from-files" ];
   execFileSync(CHROME, [...common, "--no-pdf-header-footer", `--print-to-pdf=${dir}/meshnewb-flyer-${name}.pdf`, `file://${tmp}`], { stdio: "ignore" });
-  // Preview: the page at 1/2 scale (408 x 528).
-  execFileSync(CHROME, [...common, "--window-size=816,1056", "--force-device-scale-factor=0.5", `--screenshot=${dir}/meshnewb-flyer-${name}.png`, `file://${tmp}`], { stdio: "ignore" });
+  // Preview: the page at 816 x 1056, shown at 408 x 528 so it stays sharp on high-density screens.
+  execFileSync(CHROME, [...common, "--window-size=816,1056", "--force-device-scale-factor=1", `--screenshot=${dir}/meshnewb-flyer-${name}.png`, `file://${tmp}`], { stdio: "ignore" });
   rmSync(tmp);
   console.log(`meshnewb-flyer-${name}.pdf / .png`);
 }
