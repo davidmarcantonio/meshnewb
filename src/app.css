@@ -188,7 +188,6 @@ body[data-page="radio"] .pagetabs [data-tab="radio"], body[data-page="family"] .
 .pagetabs button:disabled { cursor: not-allowed; opacity: .55; }
 .tabintro { margin-top: 14px; }
 .tabintro p b { color: var(--text); font-weight: 500; }
-@media (max-width: 640px) { .pagetabs { grid-template-columns: 1fr; } }
 
 /* Nothing is plugged in on this tab: the cable checklist and the USB privacy line would only be in the way. */
 body[data-page="use"] #prereq, body[data-page="use"] .privacy-teaser, body[data-page="about"] #prereq, body[data-page="about"] .privacy-teaser { display: none; }
@@ -309,15 +308,15 @@ body[data-page="use"] ul.plain b { color: var(--text); font-weight: 500; }
 .practice .send.target, .practice .compose input.target { outline-offset: 2px; }
 @keyframes pr-pulse { 50% { outline-color: rgba(255, 159, 10, .25); } }
 @media (prefers-reduced-motion: reduce) { .practice .target { animation: none; } }
-/* On a phone these are the tabs people came for (the flyers' QR code lands on About), so the six choices shrink to a compact grid and the guide starts sooner. */
+/* On a phone the six choices are a compact 2x3 grid on every tab, so the layout never jumps when you switch tabs, and the content starts sooner. */
 @media (max-width: 640px) {
-  body[data-page="use"] .pagetabs, body[data-page="about"] .pagetabs { grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 12px; }
-  body[data-page="use"] .pagetabs button, body[data-page="about"] .pagetabs button { padding: 8px 10px; min-height: 44px; }
-  body[data-page="use"] .pagetabs button, body[data-page="about"] .pagetabs button { justify-content: center; }
+  .pagetabs { grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 12px; }
+  .pagetabs button { padding: 8px 10px; min-height: 44px; }
+  .pagetabs button { justify-content: center; }
   /* The label wraps beside its emoji, not under it. */
-  body[data-page="use"] .pagetabs button b, body[data-page="about"] .pagetabs button b { display: flex; align-items: flex-start; font-size: 14px; line-height: 1.25; margin: 0; }
-  body[data-page="use"] .pagetabs button span, body[data-page="about"] .pagetabs button span { display: none; }
-  body[data-page="use"] header.site > p, body[data-page="about"] header.site > p { display: none; }
+  .pagetabs button b { display: flex; align-items: flex-start; font-size: 14px; line-height: 1.25; margin: 0; }
+  .pagetabs button span { display: none; }
+  header.site > p { display: none; }
   .kinds .card p.hint { display: none; }
   /* A heading and its aside stack on a phone; side by side they both wrap into ragged columns. */
   section[data-only~="use"] h2 { flex-direction: column; gap: 2px; }
