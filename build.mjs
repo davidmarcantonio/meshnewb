@@ -86,7 +86,7 @@ const repo = process.env.GITHUB_REPOSITORY || "davidmarcantonio/meshnewb";
 const fw = JSON.parse(readFileSync("data/firmware.json", "utf8"));
 
 // Link-preview tags need absolute addresses: the services that draw previews do not resolve relative ones reliably.
-const SITE = (process.env.SITE || "https://mesh.marcantonio.me").replace(/\/+$/, "");
+const SITE = (process.env.SITE || "https://meshnewb.com").replace(/\/+$/, "");
 const vars = {
   SITE, SITE_ENC: encodeURIComponent(SITE),
   APP_SRI: sri(js), CSS_SRI: sri(css), APP_SHA256: sha256(js),

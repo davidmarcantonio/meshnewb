@@ -4,7 +4,7 @@ import subprocess, time
 from urllib.parse import urlparse, parse_qs
 from playwright.sync_api import sync_playwright
 srv = subprocess.Popen(["python3","-m","http.server","8769","--directory","dist"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); time.sleep(1)
-URL, SITE = "http://localhost:8769", "https://mesh.marcantonio.me/"
+URL, SITE = "http://localhost:8769", "https://meshnewb.com/"
 try:
   with sync_playwright() as p:
     b = p.chromium.launch(executable_path="/usr/bin/google-chrome", args=["--no-sandbox"])
@@ -25,7 +25,7 @@ try:
     assert pg.inner_text("#share-msg") == "Link copied.", pg.inner_text("#share-msg")
     assert pg.evaluate("navigator.clipboard.readText()") == SITE, "copies the front door, not /join/"
     mail = pg.get_attribute("#share-email", "href")
-    assert mail.startswith("mailto:?subject=") and "+" not in mail and "https%3A%2F%2Fmesh.marcantonio.me%2F" in mail, mail
+    assert mail.startswith("mailto:?subject=") and "+" not in mail and "https%3A%2F%2Fmeshnewb.com%2F" in mail, mail
     want = {"www.facebook.com": "u", "www.reddit.com": "url", "twitter.com": "url", "bsky.app": "text"}
     links = pg.eval_on_selector_all(".share-more a", "as => as.map(a => [a.href, a.target, a.rel])")
     assert len(links) == 4, links

@@ -2,7 +2,7 @@
 
 Flash and configure a [Meshtastic](https://meshtastic.org) node from your browser. Start with the standard settings the firmware ships with, pick your state and community to get your local mesh's published settings, or set every radio value by hand. Enter your name and PIN, plug in the board, and press one button. The page flashes the official beta firmware, sends your settings to the radio over USB, then reads them back to check they took.
 
-Live at https://mesh.marcantonio.me:
+Live at https://meshnewb.com:
 
 - `/` is the whole tool on one page, with five tabs. It opens on "Set up a radio".
 - `/radio/`, `/join/`, `/family/`, `/check/` and `/use/` are the same page opening on that tab, so older links keep working. The tab is fixed at build time; the page reads nothing from its address.
@@ -14,7 +14,7 @@ Live at https://mesh.marcantonio.me:
 
 All six addresses are built from one commit and share `app.js`. Unofficial. Not affiliated with Meshtastic LLC.
 
-New to Meshtastic? The plain-English guide that goes with this tool is [Meshtastic for Emergencies: Text Your Family When the Phones Go Down](https://marcantonio.me/emergency-texting/). Built by [David Marcantonio](https://marcantonio.me).
+Built by [David Marcantonio](https://github.com/davidmarcantonio).
 
 ## Firmware: "Beta" is the one you want
 
