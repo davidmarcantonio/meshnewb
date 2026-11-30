@@ -8,8 +8,8 @@ import { execFileSync } from "node:child_process";
 import { resolve } from "node:path";
 
 const CHROME = process.env.CHROME || "/usr/bin/google-chrome";
-const URL = "https://mesh.marcantonio.me/about/";
-const URL_SHOWN = "mesh.marcantonio.me/about";
+const URL = "https://meshnewb.com/about/";
+const URL_SHOWN = "meshnewb.com/about";
 const dir = resolve("assets/flyers");
 
 const q = qrcode(0, "Q"); // Q: survives a crease, a staple or a bit of rain
