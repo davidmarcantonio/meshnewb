@@ -1,6 +1,6 @@
 {
   "name": "meshnewb",
-  "version": "0.18.8",
+  "version": "0.18.9",
   "description": "Flash and configure a Meshtastic node from the browser, with US community presets.",
   "scripts": {
     "build": "node build.mjs",
