@@ -28,3 +28,4 @@ body { width: 8.5in; height: 11in; overflow: hidden; background: #fff; color: va
 .sticky p { font: 700 19pt/1.1 Caveat; text-align: center; margin: 7pt 0 0; }
 .fine { font: 400 8pt/1.4 "Public Sans"; color: #55525f; margin: 0; }
 .fine b { font-weight: 600; color: #222; }
+.sticky p .u { font-size: 16pt; white-space: nowrap; }
