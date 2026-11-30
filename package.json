@@ -1,6 +1,6 @@
 {
   "name": "meshnewb",
-  "version": "0.18.4",
+  "version": "0.18.5",
   "description": "Flash and configure a Meshtastic node from the browser, with US community presets.",
   "scripts": {
     "build": "node build.mjs",
@@ -20,6 +20,8 @@
   "private": true,
   "type": "module",
   "devDependencies": {
+    "@fontsource/caveat": "5.3.0",
+    "@fontsource/public-sans": "5.3.0",
     "esbuild": "0.28.2"
   },
   "engines": {
