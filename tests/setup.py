@@ -18,7 +18,7 @@ try:
       pg.route("https://api.meshtastic.org/github/firmware/list", lambda r: r.fulfill(json={"releases": {"stable": [{"id": "v" + api_fw}]}}))
       pg.route("https://release.meshtastic.org/**", lambda r: r.abort())
       pg.add_init_script("window.__fakeOpts = " + json.dumps(opts or {})); pg.add_init_script(fake)
-      pg.goto(URL + "/"); pg.wait_for_selector(".pagetabs [aria-selected=true]"); pg.wait_for_timeout(300)
+      pg.goto(URL + "/radio/"); pg.wait_for_selector(".pagetabs [aria-selected=true]"); pg.wait_for_timeout(300)
       return pg
 
     # ---- on arrival: a made-up name and a PIN are already there, and nothing has gone out ----

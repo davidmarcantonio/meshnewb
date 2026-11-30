@@ -4,7 +4,7 @@ Flash and configure a [Meshtastic](https://meshtastic.org) node from your browse
 
 Live at https://meshnewb.com:
 
-- `/` is the whole tool on one page, with six tabs. It opens on "Set up a radio".
+- `/` is the whole tool on one page, with six tabs. It opens on "What is Meshtastic?".
 - `/radio/`, `/join/`, `/family/`, `/check/`, `/use/` and `/about/` are the same page opening on that tab, so older links keep working. The tab is fixed at build time; the page reads nothing from its address.
 - **Set up a radio** flashes and configures one radio.
 - **Family or group channel** gives several radios the same private channel, one after another. The key is generated in the tab and kept in memory only; the page offers a one-time QR code to print when the channel is created, and never shows the key again (no link is displayed or accepted). A radio that already has the channel can be read to set up another.

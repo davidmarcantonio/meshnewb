@@ -28,14 +28,16 @@ try:
       return pg.inner_text("#check-status")
     DONE = "Nothing was changed"
 
-    # one page, six tabs. The home page opens on "Set up a radio"; a tab click swaps the parts in place.
+    # one page, six tabs. The home page opens on "What is Meshtastic?" (about); a tab click swaps the parts in place.
     sel = lambda pg: [t.get_attribute("aria-selected") for t in pg.locator(".pagetabs button").all()]
     pg = page({}, "/")
     assert [t.get_attribute("data-tab") for t in pg.locator(".pagetabs button").all()] == ["about", "radio", "join", "family", "check", "use"]
-    assert sel(pg) == ["false", "true", "false", "false", "false", "false"] and pg.is_visible("#btn-full") and pg.is_hidden("#btn-check") and pg.is_hidden("#btn-join")
+    assert sel(pg) == ["true", "false", "false", "false", "false", "false"] and pg.is_hidden("#btn-full") and pg.is_hidden("#btn-check") and pg.is_hidden("#btn-join")
     assert pg.locator("header.site h1:visible").count() == 1 and "get your radios talking" in pg.inner_text("header.site h1:visible")
     assert pg.locator("a.choice").count() == 0 and "MeshNewb home" not in pg.inner_text("body")
-    pg.wait_for_function("() => document.querySelector('#state').options.length > 1", timeout=5000)   # community list loads from the home page
+    pg.click(".pagetabs [data-tab=radio]")
+    assert sel(pg) == ["false", "true", "false", "false", "false", "false"] and pg.is_visible("#btn-full") and pg.is_hidden("#btn-check") and pg.is_hidden("#btn-join")
+    pg.wait_for_function("() => document.querySelector('#state').options.length > 1", timeout=5000)   # community list loads once Set up a radio opens
     assert "Set up a radio." in pg.inner_text(".tabintro")
     pg.click(".pagetabs [data-tab=check]")
     assert sel(pg) == ["false", "false", "false", "false", "true", "false"] and pg.is_visible("#btn-check") and pg.is_hidden("#btn-full") and pg.is_hidden("#btn-fam-new")
@@ -49,9 +51,9 @@ try:
     for path, want in [("/radio/", ["false", "true", "false", "false", "false", "false"]), ("/join/", ["false", "false", "true", "false", "false", "false"]), ("/family/", ["false", "false", "false", "true", "false", "false"]), ("/check/", ["false", "false", "false", "false", "true", "false"]), ("/use/", ["false", "false", "false", "false", "false", "true"]), ("/about/", ["true", "false", "false", "false", "false", "false"])]:
       assert sel(page({}, path)) == want, path
     # a tab choice never comes from the address
-    assert sel(page({}, "/?tab=check#check")) == ["false", "true", "false", "false", "false", "false"]
+    assert sel(page({}, "/?tab=check#check")) == ["true", "false", "false", "false", "false", "false"]
     # the column sits in the middle of a wide window, and the tabs line up with the panels
-    wide = b.new_page(viewport={"width": 1800, "height": 900}); wide.goto(URL + "/"); wide.wait_for_timeout(300)
+    wide = b.new_page(viewport={"width": 1800, "height": 900}); wide.goto(URL + "/radio/"); wide.wait_for_timeout(300)
     box = wide.evaluate("() => ['.pagetabs', 'main', '#prereq'].map((s) => { const r = document.querySelector(s).getBoundingClientRect(); return [Math.round(r.left), Math.round(innerWidth - r.right)]; })")
     assert all(abs(l - r) <= 1 for l, r in box) and len({tuple(x) for x in box}) == 1 and box[0][0] > 300, box
     # reading a radio from the Check tab, then switching: the community list still loads, and the fix-it link stays on this page

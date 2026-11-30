@@ -120,7 +120,7 @@ try:
     print("name a radio lesson: all passed")
 
     # ---- the finished-setup card and the family tab lead here; the tab row works by keyboard ----
-    pg = page("/")
+    pg = page("/radio/")
     assert pg.get_attribute(".pagetabs [aria-selected=true]", "data-tab") == "radio" and pg.is_hidden("#practice")
     assert pg.locator(".pagetabs button").count() == 6
     pg.evaluate("document.getElementById('done').hidden = false"); pg.click("#done a[data-goto=use]")
