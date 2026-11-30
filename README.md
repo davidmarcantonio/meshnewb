@@ -100,6 +100,13 @@ node build.mjs --presets ../meshtastic-us-presets
 PRESETS_COMMIT=<sha> npm run build
 ```
 
+## Search engines
+
+- Each tab has its own title, description and canonical address (`/`, `/radio/`, `/join/`, `/family/`, `/check/`, `/use/`); `/about/` points at `/`. Link previews (`og:url`) and the Share button still always use the front door.
+- `build.mjs` writes `robots.txt` (allow all, names the sitemap) and `sitemap.xml` (the six canonical addresses, `lastmod` = the app commit's date, so builds stay reproducible).
+- Every page carries schema.org JSON-LD: `WebSite` (site name) and `WebApplication` (free, needs Web Serial). No ratings or reviews. A JSON-LD data block is not a script, so the CSP's `script-src 'self'` does not apply to it.
+- IndexNow: the key file `assets/indexnow/<key>.txt` is copied to the site root, and a release deploy POSTs the sitemap's addresses to `api.indexnow.org` (shared with Bing, Yandex, Seznam, Naver and Yep). The daily presets refresh does not ping.
+
 ## Tests
 
 `npm test` builds the app (with the preset snapshot in `tests/fixtures/presets`) and a fake Meshtastic node (a mocked `navigator.serial` that speaks the real framed protobuf protocol). It then runs end-to-end scenarios in headless Chrome with the CSP enforced, and checks that the CSP blocks unlisted hosts. Needs Python 3 + Playwright and a Chrome at `/usr/bin/google-chrome`.

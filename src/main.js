@@ -1263,9 +1263,10 @@ function browserCheck() {
 }
 
 // ---------- share this page ----------
-// Always the site's front door (the canonical link), never the address bar: every tab shares the same link.
+// Always the site's front door (og:url), never the address bar: every tab shares the same link.
+// Not the canonical link: each tab has its own canonical address for search engines.
 function initShare() {
-  const url = document.querySelector('link[rel="canonical"]').href;
+  const url = document.querySelector('meta[property="og:url"]').content;
   const title = "MeshNewb: set up a Meshtastic radio from your browser";
   const say = (m) => { $("share-msg").textContent = m; };
   if (typeof navigator.share === "function") {
