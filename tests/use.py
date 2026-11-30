@@ -122,12 +122,14 @@ try:
     # ---- the finished-setup card and the family tab lead here; the tab row works by keyboard ----
     pg = page("/")
     assert pg.get_attribute(".pagetabs [aria-selected=true]", "data-tab") == "radio" and pg.is_hidden("#practice")
-    assert pg.locator(".pagetabs button").count() == 5
+    assert pg.locator(".pagetabs button").count() == 6
     pg.evaluate("document.getElementById('done').hidden = false"); pg.click("#done a[data-goto=use]")
     assert pg.evaluate("document.body.dataset.page") == "use" and pg.is_visible("#practice")
     pg.click(".pagetabs [data-tab=family]"); pg.click("section[data-only~=family] .callout a[data-goto=use]")
     assert pg.evaluate("document.body.dataset.page") == "use"
     pg.focus(".pagetabs [data-tab=use]"); pg.keyboard.press("ArrowRight")
+    assert pg.evaluate("document.body.dataset.page") == "about", "the last tab wraps to the first"
+    pg.keyboard.press("ArrowRight")
     assert pg.evaluate("document.body.dataset.page") == "radio"
     pg.click(".pagetabs [data-tab=use]"); pg.click("section[data-only~=use] a[data-goto=family]")
     assert pg.evaluate("document.body.dataset.page") == "family"

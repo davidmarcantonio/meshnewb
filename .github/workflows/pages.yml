@@ -99,6 +99,7 @@ jobs:
             dist/family/index.html
             dist/check/index.html
             dist/use/index.html
+            dist/about/index.html
             dist/app.js
             dist/app.css
             dist/og.png
@@ -107,6 +108,10 @@ jobs:
             dist/apple-touch-icon.png
             dist/build.json
             dist/presets/index.json
+            dist/flyers/meshnewb-flyer-a.pdf
+            dist/flyers/meshnewb-flyer-a.png
+            dist/flyers/meshnewb-flyer-b.pdf
+            dist/flyers/meshnewb-flyer-b.png
       - uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5
       - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
         with:

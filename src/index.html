@@ -38,8 +38,9 @@
   <div class="eyebrow">Meshtastic · from your browser</div>
   <h1>MeshNewb<span class="dot">.</span> get your radios talking</h1>
   <p>Meshtastic radios send text messages to each other with no cell service and no internet. This page sets them up over a USB cable. Pick what you want to do.</p>
-  <!-- One page, five choices: a 2x2 grid for the jobs that need a cable, and one wide button for using the radio afterwards (still tabs to a screen reader). A tab only changes which parts show (body data-page); nothing is read from the address. -->
+  <!-- One page, six choices in a 2x3 grid: what Meshtastic is first, then four jobs that need a cable and using the radio afterwards (still tabs to a screen reader). A tab only changes which parts show (body data-page); nothing is read from the address. -->
   <div class="pagetabs" role="tablist" aria-label="What do you want to do?">
+    <button type="button" role="tab" data-tab="about"><b><i class="ico" aria-hidden="true">📖</i>What is Meshtastic?</b><span>What it is, what it isn't, which radio to buy</span></button>
     <button type="button" role="tab" data-tab="radio"><b><i class="ico" aria-hidden="true">📻</i>Set up a radio</b><span>New radio? Start here</span></button>
     <button type="button" role="tab" data-tab="join"><b><i class="ico" aria-hidden="true">📡</i>Join a local mesh</b><span>Mesh settings only, keeps the rest</span></button>
     <button type="button" role="tab" data-tab="family"><b><i class="ico" aria-hidden="true">👥</i>Family or group channel</b><span>One private channel, several radios</span></button>
@@ -47,6 +48,7 @@
     <button type="button" role="tab" data-tab="use"><b><i class="ico" aria-hidden="true">💬</i>Use your radio</b><span>Set up already? Send your first message</span></button>
   </div>
   <div class="tabintro">
+    <p data-only="about"><b>What is Meshtastic?</b> Small, cheap radios that pass text messages to each other with no cell service or internet. What they can and can't do, which ones people buy, and flyers to help grow your local mesh. No cable needed for this part.</p>
     <p data-only="radio"><b>Set up a radio.</b> For a new radio, or one that needs a fresh start. Plug it in, check the name and PIN this page picked for you, press one button.</p>
     <p data-only="join"><b>Join a local mesh.</b> For a radio that is already set up. Pick the mesh near you, plug in, press one button. This tab changes only the radio's mesh settings: modem preset, frequency slot, hop limit and whatever else that group publishes. Its name, Bluetooth or WiFi, PIN and private channels stay as they are.</p>
     <p data-only="family"><b>Family or group channel.</b> Give several radios the same private channel so your household or group can message each other. Create the channel once, then plug in each radio in turn. The channel key is made in this tab and goes to your radios over USB and nowhere else. Do this after every radio is set up.</p>
@@ -76,6 +78,124 @@
 </section>
 
 <main>
+    <!-- ===== What is Meshtastic? (about page only). Where the printed flyers' QR code lands, so it is read on a phone first.
+         Nothing here talks to a radio or the network; the drawings are inline SVG styled from app.css (no inline styles). ===== -->
+    <section class="panel" data-only="about">
+      <h2><span>How a message travels</span><small>no towers, no internet</small></h2>
+      <svg class="art wide" viewBox="0 0 760 250" role="img" aria-labelledby="art-hop-t">
+        <title id="art-hop-t">A phone sends "Everyone OK?" to its radio over Bluetooth. The message hops from radio to radio, over houses and a radio on a hill, to a radio across town, whose phone replies "All good here."</title>
+        <path class="ink" d="M0 214 H760"/>
+        <path class="ink soft" d="M300 214 C340 120 420 120 460 214"/>
+        <g class="hop"><path d="M128 118 Q 210 40 290 132"/><path d="M290 132 Q 335 70 380 104"/><path d="M380 104 Q 425 70 470 132"/><path d="M470 132 Q 550 40 632 118"/></g>
+        <g class="ink fillbg"><path d="M88 214 V150 L128 120 L168 150 V214 Z"/><rect x="117" y="182" width="22" height="32"/><path d="M254 214 V162 L290 134 L326 162 V214"/><path d="M434 214 V162 L470 134 L506 162 V214"/><path d="M592 214 V150 L632 120 L672 150 V214 Z"/><rect x="621" y="182" width="22" height="32"/></g>
+        <g class="acc"><circle cx="128" cy="118" r="7"/><circle cx="290" cy="132" r="7"/><circle cx="380" cy="104" r="9"/><circle cx="470" cy="132" r="7"/><circle cx="632" cy="118" r="7"/></g>
+        <path class="mast" d="M380 95 V78"/>
+        <g class="ink fillbg"><rect x="14" y="50" width="40" height="70" rx="7"/><rect x="706" y="50" width="40" height="70" rx="7"/></g>
+        <g class="bt"><path d="M56 104 Q 92 120 118 118"/><path d="M704 104 Q 668 120 642 118"/></g>
+        <rect class="bubble-me" x="58" y="12" width="150" height="34" rx="10"/><text class="on-bubble" x="70" y="34">Everyone OK?</text>
+        <rect class="bubble-them" x="560" y="12" width="150" height="34" rx="10"/><text class="on-bubble" x="572" y="34">All good here.</text>
+        <text class="cap" x="380" y="240" text-anchor="middle">each radio passes it along</text>
+        <text class="cap" x="58" y="148">Bluetooth</text>
+      </svg>
+      <p class="note">Your <b>phone</b> talks to your <b>radio</b> over Bluetooth, using the free Meshtastic app. Your radio sends the message over the air, and every radio that hears it passes it along, a few hops at most. Radios on hills, rooftops and towers carry the most.</p>
+    </section>
+
+    <section class="panel" data-only="about">
+      <h2><span>What it is, and what it isn't</span><small>set expectations before you buy</small></h2>
+      <div class="use-cols">
+        <div class="card">
+          <p><b>It is</b></p>
+          <ul class="plain is">
+            <li><b>Text messages without cell service or internet.</b> Power out, towers down, no signal on the trail.</li>
+            <li><b>Free to use.</b> No account, no monthly bill, and no license needed in the US.</li>
+            <li><b>Private when you want it.</b> A family or group channel is encrypted; only radios with its key can read it.</li>
+            <li><b>A few blocks to several miles per hop.</b> Hills and buildings decide. A radio up high can reach tens of miles.</li>
+            <li><b>Neighbors helping neighbors.</b> Every radio that's on helps carry everyone else's messages.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <p><b>It isn't</b></p>
+          <ul class="plain isnt">
+            <li><b>A phone.</b> Text only: no calls, no voice, no photos.</li>
+            <li><b>The internet.</b> You can't text regular phone numbers or browse the web.</li>
+            <li><b>Instant or guaranteed.</b> A message can take seconds or minutes, and some don't arrive. Direct messages tell you when they did.</li>
+            <li><b>A 911 service.</b> Nobody is watching it for emergencies. In an emergency, call 911.</li>
+            <li><b>Private on the public channel.</b> Anyone nearby can read the default channel. Keep family talk on your own.</li>
+          </ul>
+        </div>
+      </div>
+      <p class="hint">Meshtastic is not ham radio and needs no license. If you are a licensed ham, it has an extra mode for you, but most people never need it.</p>
+    </section>
+
+    <section class="panel" data-only="about">
+      <h2><span>Three ways people use it</span><small>pictures, not promises</small></h2>
+      <div class="examples">
+        <figure>
+          <svg class="art" viewBox="0 0 240 150" role="img" aria-labelledby="art-out-t">
+            <title id="art-out-t">A house with its lights out and a crossed-out cell tower. The radio in the house still sends a message to the next house.</title>
+            <path class="ink" d="M0 132 H240"/>
+            <g class="ink fillbg"><path d="M20 132 V86 L54 62 L88 86 V132 Z"/><path d="M152 132 V86 L186 62 L220 86 V132 Z"/></g>
+            <g class="ink dark"><rect x="40" y="98" width="14" height="14"/><rect x="172" y="98" width="14" height="14"/></g>
+            <g class="ink"><path d="M120 120 L108 132 M120 120 L132 132 M120 120 V80 M112 88 h16"/></g>
+            <path class="no" d="M100 70 L140 120 M140 70 L100 120"/>
+            <path class="hop" d="M54 60 Q 120 10 186 60"/>
+            <g class="acc"><circle cx="54" cy="60" r="6"/><circle cx="186" cy="60" r="6"/></g>
+          </svg>
+          <figcaption><b>Power and cell service are out.</b> Battery radios keep passing messages house to house.</figcaption>
+        </figure>
+        <figure>
+          <svg class="art" viewBox="0 0 240 150" role="img" aria-labelledby="art-ch-t">
+            <title id="art-ch-t">Three radios inside a ring with a lock share a private channel. Radios outside the ring only see scrambled text.</title>
+            <circle class="ring" cx="96" cy="76" r="56"/>
+            <g class="acc"><circle cx="72" cy="56" r="8"/><circle cx="122" cy="62" r="8"/><circle cx="92" cy="104" r="8"/></g>
+            <g class="hop"><path d="M72 56 L122 62 L92 104 Z"/></g>
+            <g class="ink lock"><rect x="86" y="18" width="20" height="16" rx="3"/><path d="M90 18 V13 a6 6 0 0 1 12 0 V18"/></g>
+            <g class="dim"><circle cx="196" cy="40" r="7"/><circle cx="210" cy="112" r="7"/></g>
+            <text class="cap" x="180" y="78">#$!@%</text>
+          </svg>
+          <figcaption><b>A private family channel.</b> Radios with your channel read it. Everyone else's radio passes it along but sees gibberish.</figcaption>
+        </figure>
+        <figure>
+          <svg class="art" viewBox="0 0 240 150" role="img" aria-labelledby="art-hi-t">
+            <title id="art-hi-t">A radio on a hilltop covers a large circle. A radio at street level covers a small one.</title>
+            <circle class="reach" cx="150" cy="58" r="56"/>
+            <circle class="reach" cx="40" cy="124" r="26"/>
+            <path class="ink soft" d="M70 132 C110 40 190 40 230 132"/>
+            <path class="ink" d="M0 132 H240"/>
+            <g class="acc"><circle cx="150" cy="52" r="7"/><circle cx="40" cy="124" r="6"/></g>
+            <path class="mast" d="M150 44 V30"/>
+          </svg>
+          <figcaption><b>Height beats everything.</b> A radio in an upstairs window or on a hill reaches much farther than one in a pocket.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="panel" data-only="about">
+      <h2><span>Radios people actually use</span><small>US prices, late 2026, approximate</small></h2>
+      <p class="note">Any of these works with this site and the Meshtastic app. Buy the <b>915 MHz (US)</b> version. A US seller ships in days; buying direct from the maker can take two to four weeks.</p>
+      <table class="statuses radios">
+        <tbody>
+          <tr><th>SenseCAP T1000-E<span>Seeed Studio · about $40–$50</span></th><td><b>Easiest.</b> Credit-card size, waterproof, GPS, nothing to assemble. No screen, and the built-in antenna gives it the shortest range here.</td></tr>
+          <tr><th>WisMesh Pocket V2<span>RAKwireless · about $85</span></th><td><b>Best first "real" radio.</b> Screen, GPS, a big battery and a proper antenna, in a finished case. Bulkier than the card.</td></tr>
+          <tr><th>T-Echo<span>LilyGo · about $50–$55</span></th><td><b>Long battery life.</b> E-paper screen you can read in sunlight, GPS, case included. The stock antenna is modest.</td></tr>
+          <tr><th>Heltec V3 or V4<span>Heltec · about $20–$30 for the board</span></th><td><b>Cheapest.</b> A bare board: add a case and battery yourself. Great plugged in at home; on battery it lasts a day or two.</td></tr>
+          <tr><th>T-Deck Plus<span>LilyGo · about $75–$80</span></th><td><b>No phone needed.</b> Built-in keyboard and screen. Bigger and pricier than the rest.</td></tr>
+        </tbody>
+      </table>
+      <p class="hint">Skip older radios with an SX127x chip (an old T-Beam, a Heltec V2): newer radios can't always hear them. Prices move; check before you buy. Meshtastic keeps the full list of <a href="https://meshtastic.org/docs/hardware/devices/" target="_blank" rel="noopener noreferrer">supported radios</a>.</p>
+      <div class="callout">Got one? <a href="{{ROOT}}radio/" data-goto="radio">Set up a radio</a> does the rest from a computer. Then <a href="{{ROOT}}use/" data-goto="use">Use your radio</a> shows how to send your first message.</div>
+    </section>
+
+    <section class="panel" data-only="about">
+      <h2><span>Help grow your mesh</span><small>print a flyer</small></h2>
+      <p class="note">More radios means more reach for everyone. Print one of these on plain letter paper and put it up around your community: library and coffee-shop boards, the hardware store, the laundromat. The QR code brings people to this page.</p>
+      <div class="flyers">
+        <a href="{{ROOT}}flyers/meshnewb-flyer-a.pdf" download><img loading="lazy" src="{{ROOT}}flyers/meshnewb-flyer-a.png" width="408" height="528" alt="Flyer: Cell network down? Keep texting. With a drawing of messages hopping between houses and a QR code."><span>Cell network down? Keep texting. <b>PDF</b></span></a>
+        <a href="{{ROOT}}flyers/meshnewb-flyer-b.pdf" download><img loading="lazy" src="{{ROOT}}flyers/meshnewb-flyer-b.png" width="408" height="528" alt="Flyer: There's a radio network in your neighborhood. You're invited. Three steps, a QR code and tear-off tabs."><span>There's a radio network near you, with tear-off tabs. <b>PDF</b></span></a>
+      </div>
+      <div class="callout">Post only where it's allowed: ask before using a business's board, and skip utility poles and traffic signs, which many cities don't allow. Take it down after 30 days.</div>
+    </section>
+
     <!-- ===== Use your radio (use page only). Nothing here talks to a radio or the network: the phone is drawn by practice.js. ===== -->
     <section class="panel" data-only="use">
       <h2><span>Two kinds of message</span><small>pick by who should read it</small></h2>
