@@ -1,49 +1,39 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><title>MeshNewb flyer: Cell network down? Keep texting.</title>
+<html lang="en"><head><meta charset="utf-8"><title>MeshNewb flyer: Hey neighbor! Cell network down? You can keep texting.</title>
 <link rel="stylesheet" href="flyer.css">
 <style>
-h1 { margin-top: 0.5in; }
-h1 span { display: block; }
-h1 .q { font-size: 57pt; }
-h1 .a { font-size: 93pt; margin-top: 4pt; white-space: nowrap; }
-.map { margin-top: 14pt; }
-.lede { margin-top: 12pt; }
-dl { margin: 12pt 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20pt; }
-dl div { border-top: 2pt solid var(--ink); padding-top: 6pt; }
-dt { font-weight: 800; font-size: 11.5pt; }
-dd { margin: 1pt 0 0; font-size: 10.5pt; line-height: 1.38; color: var(--ink-2); }
-.cta { display: grid; grid-template-columns: 1.55in 1fr; gap: 22pt; align-items: center; margin-top: auto; padding-top: 14pt; border-top: 3pt solid var(--ink); }
-.cta h2 { font-size: 38pt; }
-.cta p { font-size: 11.5pt; line-height: 1.4; color: var(--ink-2); margin-top: 7pt; }
-.cta .url { font-size: 24pt; margin-top: 8pt; }
-.foot { display: flex; justify-content: space-between; align-items: flex-end; gap: 24pt; margin: 10pt 0 0.4in; }
-.foot .fine { max-width: 5.6in; }
+.paper { bottom: 0; }
+.note { top: calc(var(--L) * 2); }
+.doodle { height: calc(var(--L) * 3); margin-right: 0.6in; }
+.doodle svg { display: block; width: 100%; height: 100%; }
+.sticky { right: 0.55in; top: calc(var(--L) * 17.6); width: 2.3in; transform: rotate(2.5deg); }
+.ps { font-size: 22pt; }
+.fine { position: absolute; left: 1.25in; right: 3.25in; bottom: 0.42in; background: #fff; padding: 2pt 0; }
 </style></head>
 <body><div class="page">
-  <h1 class="pad"><span class="q">Cell network down?</span> <span class="a">Keep texting.</span></h1>
-
-  <div class="map">{{MAP_A}}</div>
-
-  <div class="pad">
-    <p class="lede">Small, cheap <b>Meshtastic</b> radios pass text messages from one radio to the next across town. No cell towers, no internet, no subscription. Think CB radio, but for text: open airwaves, no license, messages hopping mesh to mesh.</p>
-    <dl>
-      <div><dt>Works off-grid</dt><dd>Power out, towers jammed, no signal on the trail. The radios keep passing messages.</dd></div>
-      <div><dt>Private channels</dt><dd>Your family or group gets its own encrypted channel.</dd></div>
-      <div><dt>About $30 to $90</dt><dd>One radio per person. No license, account or monthly fee in the US.</dd></div>
-    </dl>
+  <div class="paper"></div>
+  <div class="tape" style="left: 0.6in; transform: rotate(-6deg)"></div>
+  <div class="tape" style="right: 0.6in; transform: rotate(5deg)"></div>
+  <div class="note">
+    <h1>Hey neighbor!</h1>
+    <p>Cell network down? You can <u>keep texting.</u></p>
+    <p>A few of us around here run little <b>Meshtastic</b> radios.</p>
+    <p>They pass text messages radio to radio, across town.</p>
+    <p>No cell towers, no internet, no monthly bill.</p>
+    <p>Think CB radio, but for text. No license needed.</p>
+    <div class="doodle">{{DOODLE}}</div>
+    <p>Want in? It's easier than it sounds:</p>
+    <p>1. Get a radio. About $30 to $90 online.</p>
+    <p>2. Plug it into a computer. A free page sets it up.</p>
+    <p>3. Text from your phone with the free Meshtastic app.</p>
+    <div class="gap"></div>
+    <p>Come say hi on the mesh!</p>
+    <p>&mdash; a neighbor</p>
+    <div class="gap"></div>
+    <p class="ps">P.S. Scan the sticky note to see</p>
+    <p class="ps">how it works, and which radios</p>
+    <p class="ps">people around here use.</p>
   </div>
-
-  <div class="cta pad">
-    <div class="qr">{{QR}}</div>
-    <div>
-      <h2>Scan to see how it works</h2>
-      <p>What these radios can and can't do, which ones people buy, and a free page that sets one up for you from your browser.</p>
-      <div class="url">{{URL_SHOWN}}</div>
-    </div>
-  </div>
-
-  <div class="foot pad">
-    <p class="fine">Put up by a neighbor on the mesh. <b>Please post only where it's allowed, and take it down after 30 days.</b> Not an emergency service: in an emergency, call 911. MeshNewb is not affiliated with the Meshtastic project; Meshtastic&reg; is a registered trademark of Meshtastic LLC.</p>
-    <div class="mark">MeshNewb<i>.</i></div>
-  </div>
+  <div class="sticky"><div class="qr">{{QR}}</div><p>Scan me! {{URL_SHOWN}}</p></div>
+  <p class="fine"><b>Please post only where it's allowed, and take it down after 30 days.</b> Not an emergency service: in an emergency, call 911. MeshNewb is not affiliated with the Meshtastic project; Meshtastic&reg; is a registered trademark of Meshtastic LLC.</p>
 </div></body></html>

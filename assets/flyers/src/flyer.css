@@ -1,27 +1,30 @@
-/* Shared print styles for the MeshNewb flyers. US Letter, made for a home printer and a corkboard:
-   white paper, black ink for anything that must survive a black-and-white copy, MeshNewb purple for the message path.
-   Big Shoulders Display (a civic-signage face) for headlines, Public Sans for reading text. */
-@font-face { font-family: Shoulders; font-weight: 800; src: url(../../../node_modules/@fontsource/big-shoulders-display/files/big-shoulders-display-latin-800-normal.woff2); }
-@font-face { font-family: Shoulders; font-weight: 900; src: url(../../../node_modules/@fontsource/big-shoulders-display/files/big-shoulders-display-latin-900-normal.woff2); }
+/* Shared print styles for the MeshNewb flyers: a handwritten note from a neighbor on ruled notebook paper.
+   US Letter, made for a home printer and a corkboard. Ballpoint-blue handwriting (Caveat), the QR code on a sticky note,
+   Public Sans for the fine print. Everything still reads on a black-and-white copy. */
+@font-face { font-family: Caveat; font-weight: 600; src: url(../../../node_modules/@fontsource/caveat/files/caveat-latin-600-normal.woff2); }
+@font-face { font-family: Caveat; font-weight: 700; src: url(../../../node_modules/@fontsource/caveat/files/caveat-latin-700-normal.woff2); }
 @font-face { font-family: "Public Sans"; font-weight: 400; src: url(../../../node_modules/@fontsource/public-sans/files/public-sans-latin-400-normal.woff2); }
 @font-face { font-family: "Public Sans"; font-weight: 600; src: url(../../../node_modules/@fontsource/public-sans/files/public-sans-latin-600-normal.woff2); }
-@font-face { font-family: "Public Sans"; font-weight: 800; src: url(../../../node_modules/@fontsource/public-sans/files/public-sans-latin-800-normal.woff2); }
 @page { size: 8.5in 11in; margin: 0; }
-:root { --ink: #000; --ink-2: #33313d; --muted: #5f5c6e; --accent: #5d5294; --lot: #dcdae6; --m: 0.55in; }
+/* --L is one ruled line. Every block in the note is a whole number of lines tall, so the writing sits on the rules. */
+:root { --L: 0.38in; --pen: #1d2a5c; --rule: #b9cbe6; --margin: #e8a0a0; --hi: #ffe36e; --sticky: #ffe36e; --accent: #5d5294; }
 * { box-sizing: border-box; }
 html, body { margin: 0; }
-body { width: 8.5in; height: 11in; overflow: hidden; font: 400 12pt/1.45 "Public Sans"; color: var(--ink); background: #fff;
-  -webkit-print-color-adjust: exact; print-color-adjust: exact; font-kerning: normal; }
-.page { position: relative; width: 8.5in; height: 11in; overflow: hidden; display: flex; flex-direction: column; }
-.pad { padding: 0 var(--m); }
-h1, h2, .display { font-family: Shoulders; font-weight: 900; line-height: .86; letter-spacing: -.005em; text-transform: uppercase; margin: 0; }
-p { margin: 0; }
-.lede { font-size: 13.5pt; line-height: 1.42; color: var(--ink-2); }
-.lede b { color: var(--ink); font-weight: 600; }
-.map svg { display: block; width: 100%; height: auto; }
+body { width: 8.5in; height: 11in; overflow: hidden; background: #fff; color: var(--pen);
+  -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.page { position: relative; width: 8.5in; height: 11in; overflow: hidden; }
+.paper { position: absolute; left: 0; right: 0; top: 0; background: repeating-linear-gradient(transparent 0 calc(var(--L) - 1.5px), var(--rule) 0 var(--L)); }
+.paper::after { content: ""; position: absolute; top: 0; bottom: 0; left: 1.05in; width: 1.5px; background: var(--margin); }
+.tape { position: absolute; top: -0.06in; width: 1.5in; height: 0.42in; background: rgba(222, 205, 160, .75); }
+.note { position: absolute; left: 1.25in; right: 0.55in; font: 600 24pt/var(--L) Caveat; }
+.note p { margin: 0; }
+.note h1 { font: 700 62pt/calc(var(--L) * 2) Caveat; margin: 0; color: #111; }
+.note b { font-weight: 700; }
+.note u { text-decoration: none; background: linear-gradient(transparent 55%, var(--hi) 55%); }
+.gap { height: var(--L); }
+.sticky { position: absolute; background: var(--sticky); padding: 12pt 12pt 10pt; box-shadow: 0 2px 0 rgba(0, 0, 0, .08); }
+.sticky .qr { background: #fff; padding: 4pt; }
 .qr svg { display: block; width: 100%; height: auto; }
-.url { font-family: Shoulders; font-weight: 800; letter-spacing: .02em; }
-.fine { font-size: 8pt; line-height: 1.4; color: var(--muted); }
-.fine b { color: var(--ink-2); font-weight: 600; }
-.mark { font-family: Shoulders; font-weight: 900; font-size: 20pt; line-height: 1; letter-spacing: .01em; white-space: nowrap; }
-.mark i { font-style: normal; color: var(--accent); }
+.sticky p { font: 700 19pt/1.1 Caveat; text-align: center; margin: 7pt 0 0; }
+.fine { font: 400 8pt/1.4 "Public Sans"; color: #55525f; margin: 0; }
+.fine b { font-weight: 600; color: #222; }

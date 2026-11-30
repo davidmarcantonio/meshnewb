@@ -1,48 +1,46 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><title>MeshNewb flyer: There's a radio network in your neighborhood.</title>
+<html lang="en"><head><meta charset="utf-8"><title>MeshNewb flyer: Hey neighbor! There's a radio network in our neighborhood, and you're invited.</title>
 <link rel="stylesheet" href="flyer.css">
 <style>
-.top { margin-top: 0.5in; }
-h1 { font-size: 52pt; }
-.map { margin-top: 12pt; }
-.intro { display: grid; grid-template-columns: 1fr 1.3in; gap: 22pt; align-items: center; margin-top: 12pt; }
-.qrbox p { font-weight: 600; font-size: 9.5pt; text-align: center; margin-top: 3pt; }
-ol { list-style: none; margin: 12pt 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20pt; counter-reset: s; }
-li { counter-increment: s; border-top: 2pt solid var(--ink); padding-top: 7pt; }
-li::before { content: counter(s); display: block; font: 900 30pt/.9 Shoulders; color: var(--accent); }
-li b { display: block; font-weight: 800; font-size: 12pt; margin-top: 5pt; }
-li span { display: block; font-size: 10.5pt; line-height: 1.38; color: var(--ink-2); margin-top: 2pt; }
-.uses { margin-top: 10pt; font-size: 10.5pt; line-height: 1.4; color: var(--ink-2); }
-.uses b { color: var(--ink); font-weight: 800; }
-.fine { margin: 8pt 0 10pt; }
-.tabs { margin: auto 0.3in 0; height: 2.2in; display: grid; grid-template-columns: repeat(8, 1fr); border-top: 1.5pt dashed var(--ink); }
-.tabs > div { border-left: 1.5pt dashed var(--ink); display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 7pt; padding: 9pt 0 0.26in; }
+.paper { bottom: 2.2in; }
+.note { top: calc(var(--L) * 2); right: 0.55in; }
+.steps { width: 4.4in; }
+.sticky { right: 0.6in; top: calc(var(--L) * 13.5); width: 1.95in; transform: rotate(-2deg); }
+.fine { position: absolute; left: 1.25in; right: 0.55in; bottom: calc(2.2in + 8pt); background: #fff; padding: 2pt 0; }
+.tabs { position: absolute; left: 0.3in; right: 0.3in; bottom: 0; height: 2.2in; display: grid; grid-template-columns: repeat(8, 1fr); border-top: 1.5pt dashed #000; }
+.tabs > div { border-left: 1.5pt dashed #000; display: flex; flex-direction: column; align-items: center; gap: 6pt; padding: 9pt 0 0.26in; }
 .tabs > div:first-child { border-left: 0; }
-.tabs p { writing-mode: vertical-rl; transform: rotate(180deg); text-align: right; line-height: 1.1; flex: 1 1 0; min-height: 0; }
-.tabs p b { display: block; font: 900 12.5pt/1 Shoulders; white-space: nowrap; text-transform: uppercase; }
-.tabs p span { display: block; font: 800 8.5pt/1 Shoulders; white-space: nowrap; letter-spacing: .03em; color: var(--ink-2); margin-left: 3pt; }
-.tabs .qr { width: 0.66in; flex: none; }
-.scissors { position: absolute; left: 0.32in; bottom: calc(2.2in - 8pt); font-size: 12pt; background: #fff; padding: 0 3pt; }
+.tabs .qr { width: 0.62in; flex: none; }
+.tabs p { writing-mode: vertical-rl; transform: rotate(180deg); text-align: right; flex: 1 1 0; min-height: 0; margin: 0; line-height: 1.05; }
+.tabs p b { display: block; font: 700 16pt/1 Caveat; white-space: nowrap; }
+.tabs p span { display: block; font: 600 7.5pt/1 "Public Sans"; white-space: nowrap; color: #333; margin-left: 3pt; }
+.scissors { position: absolute; left: 0.32in; bottom: calc(2.2in - 8pt); font-size: 12pt; color: #000; background: #fff; padding: 0 3pt; }
 </style></head>
 <body><div class="page">
-  <h1 class="top pad">There's a radio network<br>in your neighborhood.<br>You're invited.</h1>
-
-  <div class="map">{{MAP_B}}</div>
-
-  <div class="pad">
-    <div class="intro">
-    <p class="lede">It's called a <b>mesh</b>. Neighbors run small Meshtastic radios that hand text messages along, radio to radio, with no cell service or internet. Like CB, anyone can join with no license, but it carries text instead of voices. The more radios nearby, the farther everyone can reach.</p>
-    <div class="qrbox"><div class="qr">{{QR}}</div><p>Scan to learn more</p></div>
+  <div class="paper"></div>
+  <div class="tape" style="left: 0.6in; transform: rotate(-5deg)"></div>
+  <div class="tape" style="right: 0.6in; transform: rotate(6deg)"></div>
+  <div class="note">
+    <h1>Hey neighbor!</h1>
+    <p>There's a radio network in our neighborhood,</p>
+    <p><u>and you're invited.</u></p>
+    <div class="gap"></div>
+    <p>It's called a <b>mesh</b>. Neighbors run little <b>Meshtastic</b> radios</p>
+    <p>that hand text messages along, radio to radio.</p>
+    <p>No cell service or internet needed. Like CB, anyone can</p>
+    <p>join with no license, but it carries text, not voices.</p>
+    <p>The more radios nearby, the farther everyone can reach.</p>
+    <div class="gap"></div>
+    <div class="steps">
+      <p>1. Get a radio, about $30 to $90.</p>
+      <p>2. Plug it in. A free page sets it up.</p>
+      <p>3. Text from your phone.</p>
     </div>
-    <ol>
-      <li><b>Get a radio</b><span>About $30 to $90 online. Pocket-size, runs for days on a charge. No license needed in the US.</span></li>
-      <li><b>Set it up in 5 minutes</b><span>Plug it into a computer. A free web page does the setup for you. Nothing to install.</span></li>
-      <li><b>Text from your phone</b><span>The free Meshtastic app sends through your radio, to your family privately or to the whole neighborhood.</span></li>
-    </ol>
-    <p class="uses">People use it to check on family in <b>storms and outages</b>, stay in touch on <b>hikes and camping trips</b>, text at <b>crowded events</b> when the cell network jams, and <b>just for fun</b>.</p>
-    <p class="fine">Not an emergency service: in an emergency, call 911. <b>Please post only where it's allowed, and take it down after 30 days.</b> MeshNewb is not affiliated with the Meshtastic project; Meshtastic&reg; is a registered trademark of Meshtastic LLC.</p>
+    <div class="gap"></div>
+    <p>Hope to hear from you! &mdash; a neighbor</p>
   </div>
-
+  <div class="sticky"><div class="qr">{{QR}}</div><p>Scan me! {{URL_SHOWN}}</p></div>
+  <p class="fine">Not an emergency service: in an emergency, call 911. <b>Please post only where it's allowed, and take it down after 30 days.</b> MeshNewb is not affiliated with the Meshtastic project; Meshtastic&reg; is a registered trademark of Meshtastic LLC.</p>
   <div class="tabs">{{TABS}}</div>
   <div class="scissors">&#9986;</div>
 </div></body></html>
