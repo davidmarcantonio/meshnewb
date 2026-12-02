@@ -87,3 +87,9 @@ test("build.json lists the preview files", () => {
   const files = JSON.parse(readFileSync("dist/build.json", "utf8")).files;
   for (const f of ["og.png", "favicon.ico", "favicon.svg", "apple-touch-icon.png", "robots.txt", "sitemap.xml"]) assert.match(files[f], /^[0-9a-f]{64}$/);
 });
+
+test("join tab and footer link the presets changelog", () => {
+  const html = readFileSync("dist/join/index.html", "utf8");
+  const href = "https://github.com/davidmarcantonio/meshtastic-us-presets/blob/main/CHANGELOG.md";
+  assert.ok(html.includes(`id="presets-changelog"`) && html.split(`href="${href}"`).length === 3, "one link on the Join tab, one in the footer");
+});
