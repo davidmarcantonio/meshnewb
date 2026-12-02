@@ -112,6 +112,14 @@ try:
     pg.click("#pr-dn"); assert pg.input_value("#pr-name") == "Mom"
     pg.fill("#pr-name", ""); pg.click("#pr-save")
     assert pg.locator("#practice [data-node=maple] .h").inner_text().strip() == "Maple 17" and "Touch and hold" in coach(pg)
+    # A typed name is text everywhere it shows, including inside the menu's aria-label attribute.
+    evil = '"x=1 <b id=inj>B</b>'
+    pg.focus("#practice [data-node=maple]"); pg.keyboard.press("Enter"); pg.click("#pr-dn")
+    pg.fill("#pr-name", evil); pg.click("#pr-save")
+    assert pg.locator("#practice [data-node=maple] .h").inner_text().strip() == evil and evil in coach(pg)
+    pg.focus("#practice [data-node=maple]"); pg.keyboard.press("Enter")
+    assert pg.get_attribute("#practice .menu", "aria-label") == evil and pg.locator("#inj").count() == 0, "a name can't become markup"
+    pg.click("#pr-dn"); pg.fill("#pr-name", ""); pg.click("#pr-save")
     # In the other lessons the Nodes tab is a wrong turn with its own way back.
     pg.click("#practice [data-lesson=channel]"); pg.click("#practice [data-prtab=nodes]")
     assert "Tap Messages at the bottom" in coach(pg) and pg.locator("#practice .target").get_attribute("data-prtab") == "home"
