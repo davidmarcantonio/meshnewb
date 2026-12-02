@@ -3,7 +3,21 @@
 // ChannelMessageRow, UserList, TextMessageField) closely enough to recognise, and are labelled as an illustration.
 // No inline styles anywhere: the page's Content-Security-Policy (style-src 'self') would drop them.
 
-const I = {
+// Escape-by-default HTML. Every ${value} in an html`` template is escaped, unless it was itself built by html``
+// (or is one of the icons below, which are fixed markup). Display names and messages are typed by the visitor, so
+// nothing they type can turn into markup, even inside an attribute.
+class Safe { constructor(s) { this.s = s; } toString() { return this.s; } }
+const ENT = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
+export const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ENT[c]);
+const part = (v) => (v instanceof Safe ? v.s : Array.isArray(v) ? v.map(part).join("") : esc(v));
+export const html = (strs, ...vals) => new Safe(strs.reduce((a, str, i) => a + part(vals[i - 1]) + str));
+// The one place a fragment becomes DOM. Only html`` output is accepted, so a plain string can't reach it by mistake.
+function setHtml(el, frag) {
+  if (!(frag instanceof Safe)) throw new TypeError("setHtml takes html`` output only");
+  el.innerHTML = frag.s; // nosemgrep -- every value in frag was escaped by html``
+}
+
+const I = Object.fromEntries(Object.entries({
   back: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>',
   chev: '<svg class="sm chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>',
   lock: '<svg class="sm lock-g" viewBox="0 0 24 24" role="img" aria-label="Private"><rect x="5" y="11" width="14" height="9" rx="2" fill="currentColor"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>',
@@ -13,7 +27,7 @@ const I = {
   check: '<svg class="sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg>',
   people: '<svg class="ios" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0M16 5.5a3 3 0 0 1 0 5.5M17 14.5a6 6 0 0 1 4 5.5"/></svg>',
   person: '<svg class="ios" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>',
-};
+}).map(([k, v]) => [k, new Safe(v)]));
 // Made-up radios, named the way "Suggest a name" names them: one word, two digits, short name from both.
 const PEOPLE = {
   otter: { s: "OT42", n: "Otter 42", id: "!a3f09c12" },
@@ -32,8 +46,7 @@ const START = {
 export const MAX_BYTES = 200; // the app's own limit for one message (TextMessageField.maxbytes)
 const SEND_MS = 1800, REPLY_MS = 2200;
 
-const esc = (s) => { const d = document.createElement("div"); d.textContent = s; return d.innerHTML; };
-const circle = (k) => `<span class="ct pc-${k}">${PEOPLE[k].s}</span>`;
+const circle = (k) => html`<span class="ct pc-${k}">${PEOPLE[k].s}</span>`;
 export const MAX_NAME_BYTES = 36; // the app's limit for a display name (EditNodeDisplayNameView.maxBytes)
 const HOLD_MS = 450;
 
@@ -58,12 +71,12 @@ export function initPractice(root) {
   }
 
   const last = (key) => { const m = chats[key].msgs; return m.length ? m[m.length - 1][1] : ""; };
-  const nav = (label, to, title) => `<div class="nav"><button type="button" class="back" data-go="${to}">${I.back}${label}</button><span class="t">${title}</span><span class="sp"></span></div>`;
-  const chanRow = (key, n, lock, name, prev) => `<button type="button" data-go="chat:${key}"><span class="ct pc-chan">${n}</span><span class="grow"><span class="h">${lock}${name}</span><span class="prev">${esc(prev)}</span></span>${I.chev}</button>`;
+  const nav = (label, to, title) => html`<div class="nav"><button type="button" class="back" data-go="${to}">${I.back}${label}</button><span class="t">${title}</span><span class="sp"></span></div>`;
+  const chanRow = (key, n, lock, name, prev) => html`<button type="button" data-go="chat:${key}"><span class="ct pc-chan">${n}</span><span class="grow"><span class="h">${lock}${name}</span><span class="prev">${prev}</span></span>${I.chev}</button>`;
   const bubble = (m) => {
-    if (m[0] === "me") return `<div class="mine"><span class="bub">${esc(m[1])}</span><div class="st${m[2] ? " ok" : ""}">${m[2] ? I.check + m[2] : I.clock + "Sending..."}</div></div>`;
+    if (m[0] === "me") return html`<div class="mine"><span class="bub">${m[1]}</span><div class="st${m[2] ? " ok" : ""}">${m[2] ? [I.check, m[2]] : [I.clock, "Sending..."]}</div></div>`;
     const p = PEOPLE[m[0]];
-    return `<div class="m">${circle(m[0])}<div class="grow"><div class="who">${esc(nm(m[0]))} (${p.id})</div><span class="bub">${esc(m[1])}</span></div></div>`;
+    return html`<div class="m">${circle(m[0])}<div class="grow"><div class="who">${nm(m[0])} (${p.id})</div><span class="bub">${m[1]}</span></div></div>`;
   };
 
   // Re-drawing a chat (a status change, a reply arriving) must not throw away what is being typed.
@@ -86,34 +99,33 @@ export function initPractice(root) {
   function render() {
     let h;
     if (screen === "home") {
-      h = `<div class="nav"></div><div class="big">Messages</div><div class="list">
+      h = html`<div class="nav"></div><div class="big">Messages</div><div class="list">
         <button type="button" data-go="channels">${I.people}<span class="grow">Channels</span>${I.chev}</button>
         <button type="button" data-go="contacts">${I.person}<span class="grow">Direct Messages</span>${I.chev}</button></div>`;
     } else if (screen === "channels") {
-      h = nav("Messages", "home", "") + `<div class="big">Channels</div><div class="list">${
+      h = html`${nav("Messages", "home", "")}<div class="big">Channels</div><div class="list">${
         chanRow("primary", "0", I.open, "Primary Channel", "Public. Anyone nearby can read it")}${
         chanRow("family", "1", I.lock, "Family", last("family"))}</div>`;
     } else if (screen === "contacts") {
-      h = nav("Messages", "home", "") + `<div class="big">Contacts (3)</div><div class="search">Find a contact</div><div class="list">${
-        ["maple", "bison", "otter"].map((k) => `<button type="button" data-go="chat:${k}">${circle(k)}<span class="grow"><span class="h">${I.lock}${esc(nm(k))}</span><span class="prev">${esc(last(k) || "No messages yet")}</span></span>${I.chev}</button>`).join("")}</div>`;
+      h = html`${nav("Messages", "home", "")}<div class="big">Contacts (3)</div><div class="search">Find a contact</div><div class="list">${
+        ["maple", "bison", "otter"].map((k) => html`<button type="button" data-go="chat:${k}">${circle(k)}<span class="grow"><span class="h">${I.lock}${nm(k)}</span><span class="prev">${last(k) || "No messages yet"}</span></span>${I.chev}</button>`)}</div>`;
     } else if (screen === "nodes") {
-      h = `<div class="nav"></div><div class="big">Nodes (3)</div><div class="list nodes">${
-        ["maple", "bison", "otter"].map((k) => `<button type="button" data-node="${k}">${circle(k)}<span class="grow"><span class="h">${I.lock}${esc(nm(k))}</span><span class="prev">Heard just now</span></span></button>`).join("")}</div>`;
-      if (sheet?.kind === "menu") h += `<div class="shade" id="pr-shade"></div><div class="menu" role="menu" aria-label="${esc(nm(sheet.key))}">
+      h = html`<div class="nav"></div><div class="big">Nodes (3)</div><div class="list nodes">${
+        ["maple", "bison", "otter"].map((k) => html`<button type="button" data-node="${k}">${circle(k)}<span class="grow"><span class="h">${I.lock}${nm(k)}</span><span class="prev">Heard just now</span></span></button>`)}</div>`;
+      if (sheet?.kind === "menu") h = html`${h}<div class="shade" id="pr-shade"></div><div class="menu" role="menu" aria-label="${nm(sheet.key)}">
         <div class="mi off">Message</div><button type="button" class="mi" id="pr-dn" role="menuitem">Display name</button><div class="mi off">Add to favorites</div><div class="mi off">Trace Route</div></div>`;
-      if (sheet?.kind === "edit") h += `<div class="shade"></div><div class="alert" role="dialog" aria-labelledby="pr-al-t"><div class="al-t" id="pr-al-t">Display Name</div>
+      if (sheet?.kind === "edit") h = html`${h}<div class="shade"></div><div class="alert" role="dialog" aria-labelledby="pr-al-t"><div class="al-t" id="pr-al-t">Display Name</div>
         <div class="al-m">This name is only shown on this device.</div><label class="sr" for="pr-name">Display name</label>
         <input id="pr-name" type="text" placeholder="Display name" autocomplete="off" autocorrect="off" enterkeyhint="done">
         <div class="al-b"><button type="button" id="pr-cancel">Cancel</button><button type="button" id="pr-save">Save</button></div></div>`;
     } else {
       const key = screen.split(":")[1], c = chats[key];
-      h = nav(c.dm ? "Contacts" : "Channels", c.dm ? "contacts" : "channels", c.dm ? esc(nm(key)) : (key === "family" ? I.lock : I.open) + esc(c.title))
-        + `<div class="log" id="pr-log">${c.msgs.map(bubble).join("")}</div>
+      h = html`${nav(c.dm ? "Contacts" : "Channels", c.dm ? "contacts" : "channels", c.dm ? nm(key) : [key === "family" ? I.lock : I.open, c.title])}<div class="log" id="pr-log">${c.msgs.map(bubble)}</div>
         <div class="compose"><div class="r"><label class="sr" for="pr-box">Message</label><input id="pr-box" type="text" placeholder="Message" autocomplete="off" enterkeyhint="send">
         <button type="button" class="send" id="pr-send" aria-label="Send">${I.up}</button></div>
         <div class="tb" aria-hidden="true"><b>B</b><i>I</i><s>S</s><span>&lt;/&gt;</span><span class="by">Bytes: <span id="pr-bytes">0</span><span class="bar"><span id="pr-bar"></span></span></span></div></div>`;
     }
-    elScreen.innerHTML = h;
+    setHtml(elScreen, h);
     elScreen.querySelectorAll("[data-go]").forEach((b) => (b.onclick = () => go(b.dataset.go)));
     tabBtns.forEach((b) => b.classList.toggle("on", (b.dataset.prtab === "nodes") === (screen === "nodes")));
     if (q("#pr-box")) wireChat(screen.split(":")[1]);
@@ -219,10 +231,10 @@ export function initPractice(root) {
     root.querySelectorAll(".target").forEach((t) => t.classList.remove("target"));
     if (target) q(target)?.classList.add("target");
     elCoach.classList.toggle("done", done);
-    let html = `<div class="n">${done ? "Done" : `Step ${n} of 5`}</div><p>${esc(text)}</p>`;
+    let out = html`<div class="n">${done ? "Done" : `Step ${n} of 5`}</div><p>${text}</p>`;
     const next = { channel: ["dm", "Next: message one person"], dm: ["name", "Next: name a radio"], name: ["channel", "Back to: message your group"] }[lesson];
-    if (done) html += `<div class="again"><button type="button" id="pr-next">${next[1]}</button><button type="button" id="pr-again">Do this one again</button></div>`;
-    if (html !== coachHtml) { elCoach.innerHTML = coachHtml = html; } // unchanged text is not re-announced to a screen reader
+    if (done) out = html`${out}<div class="again"><button type="button" id="pr-next">${next[1]}</button><button type="button" id="pr-again">Do this one again</button></div>`;
+    if (out.s !== coachHtml) { coachHtml = out.s; setHtml(elCoach, out); } // unchanged text is not re-announced to a screen reader
     if (done) { q("#pr-next").onclick = () => { reset(next[0]); keepInView(); }; q("#pr-again").onclick = () => { reset(lesson); keepInView(); }; }
   }
 

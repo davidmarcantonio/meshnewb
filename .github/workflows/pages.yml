@@ -74,10 +74,19 @@ jobs:
       contents: read
       id-token: write       # build provenance (Sigstore)
       attestations: write
+    outputs:
+      indexnow_key: ${{ steps.indexnow.outputs.key }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           ref: ${{ needs.plan.outputs.app_ref }}
+      # The IndexNow key is the name of the one key file the build publishes (build.mjs checks there is exactly one),
+      # so it lives in one place and not in this workflow.
+      - id: indexnow
+        run: |
+          set -euo pipefail
+          f=$(ls assets/indexnow/*.txt)
+          echo "key=$(basename "$f" .txt)" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 22
@@ -133,13 +142,13 @@ jobs:
         uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
 
       # IndexNow: tell Bing (and Yandex, Seznam, Naver, Yep, which share submissions) that the pages changed.
-      # Release deploys only, not the daily presets refresh. The key is public by design; its file is at the site root.
+      # Release deploys only, not the daily presets refresh. The key is public by design: it is the name of the key file at the site root.
       # A failure here never fails the deploy.
       - name: Ping IndexNow
         if: github.event_name != 'schedule'
         continue-on-error: true
         env:
-          INDEXNOW_KEY: 7a379d84739bea680d0322873c335f50
+          INDEXNOW_KEY: ${{ needs.build.outputs.indexnow_key }}
         run: |
           set -euo pipefail
           sleep 60 # let the Pages CDN pick up the new files

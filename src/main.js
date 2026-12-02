@@ -36,7 +36,7 @@ const busy = (on) => document.querySelectorAll("button.act, .pagetabs button").f
 function opt(sel, value, text, selected) {
   const o = document.createElement("option");
   o.value = value; o.textContent = text; if (selected) o.selected = true;
-  $(sel).appendChild(o);
+  $(sel).appendChild(o); // nosemgrep -- $ is getElementById, not jQuery
   return o;
 }
 
@@ -81,7 +81,7 @@ function pskBytes(p) {
   if (p === "random") return crypto.getRandomValues(new Uint8Array(32));
   return b64ToBytes(p);
 }
-const num = (id) => { const v = $(id).value.trim(); return v === "" ? undefined : Number(v); };
+const num = (id) => { const v = $(id).value.trim(); return v === "" ? undefined : Number(v); }; // nosemgrep -- $ is getElementById, not jQuery
 const strip = (msg) => { const o = { ...msg }; delete o.$typeName; return o; };
 
 // ---------- mode + community UI ----------
@@ -425,8 +425,8 @@ function showNrfSteps(on) {
   $("nrf-steps").hidden = !on;
   if (!on) return;
   const env = detected?.pioEnv || "<your board>";
-  $("nrf-file").textContent = `firmware-${env}-<version>.uf2`;
-  $("nrf-cp").textContent = `cp -X ~/Downloads/firmware-${env}-*.uf2 /Volumes/<drive name>/`;
+  $("nrf-file").textContent = `firmware-${env}-<version>.uf2`; // nosemgrep -- textContent; the <...> is placeholder text, not markup
+  $("nrf-cp").textContent = `cp -X ~/Downloads/firmware-${env}-*.uf2 /Volumes/<drive name>/`; // nosemgrep -- textContent; the <...> is placeholder text, not markup
 }
 
 // nRF52 boards update by drag-and-drop onto a drive their bootloader shows. Getting there normally takes a quick
@@ -839,8 +839,7 @@ async function verify(s) {
     allGood &&= good;
     const tr = document.createElement("tr");
     tr.className = good ? "ok" : "err";
-    tr.innerHTML = `<td>${good ? "✔" : "✘"}</td><td>${k}</td><td></td>`;
-    tr.lastChild.textContent = v ?? "?";
+    for (const text of [good ? "✔" : "✘", k, v ?? "?"]) tr.appendChild(document.createElement("td")).textContent = text;
     tbody.appendChild(tr);
   }
   $("verify").hidden = false;
