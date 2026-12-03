@@ -77,7 +77,7 @@ jobs:
     outputs:
       indexnow_key: ${{ steps.indexnow.outputs.key }}
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ needs.plan.outputs.app_ref }}
       # The IndexNow key is the name of the one key file the build publishes (build.mjs checks there is exactly one),
@@ -87,7 +87,7 @@ jobs:
           set -euo pipefail
           f=$(ls assets/indexnow/*.txt)
           echo "key=$(basename "$f" .txt)" >> "$GITHUB_OUTPUT"
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: 22
           cache: npm
@@ -98,7 +98,7 @@ jobs:
         run: npm run build
       - name: Show hashes
         run: cat dist/build.json
-      - uses: actions/attest-build-provenance@e8998f949152b193b063cb0ec769d69d929409be # v2
+      - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
         with:
           # build.json names the presets commit and the sha256 of every preset file.
           subject-path: |
@@ -123,8 +123,8 @@ jobs:
             dist/flyers/meshnewb-flyer-a.png
             dist/flyers/meshnewb-flyer-b.pdf
             dist/flyers/meshnewb-flyer-b.png
-      - uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5
-      - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
+      - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
           path: dist
 
@@ -139,7 +139,7 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
-        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
 
       # IndexNow: tell Bing (and Yandex, Seznam, Naver, Yep, which share submissions) that the pages changed.
       # Release deploys only, not the daily presets refresh. The key is public by design: it is the name of the key file at the site root.
