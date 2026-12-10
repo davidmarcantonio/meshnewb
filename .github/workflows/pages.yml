@@ -80,6 +80,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           ref: ${{ needs.plan.outputs.app_ref }}
+          persist-credentials: false
       # The IndexNow key is the name of the one key file the build publishes (build.mjs checks there is exactly one),
       # so it lives in one place and not in this workflow.
       - id: indexnow
