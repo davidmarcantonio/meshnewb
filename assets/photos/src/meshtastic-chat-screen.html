@@ -1,0 +1,47 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:390px;height:861px;background:#000;font-family:Inter,sans-serif;color:#f5f6fa;-webkit-font-smoothing:antialiased;overflow:hidden}
+.status{height:48px;display:flex;justify-content:space-between;align-items:center;padding:6px 30px 0 34px;font-weight:600;font-size:16px;letter-spacing:-.2px}
+.status .icons{display:flex;gap:6px;align-items:center}
+.nav{height:52px;display:grid;grid-template-columns:90px 1fr 90px;align-items:center;padding:0 12px;border-bottom:.5px solid #1f2028}
+.back{color:#3c7bf5;font-size:17px;display:flex;align-items:center;gap:2px}
+.title{text-align:center;font-weight:600;font-size:17px}
+.title small{display:block;font-weight:400;font-size:11.5px;color:#8e8e93;margin-top:1px}
+.right{justify-self:end;color:#3c7bf5}
+.list{position:absolute;left:0;right:0;top:100px;bottom:84px;padding:0 14px;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
+.when{text-align:center;font-size:12.5px;color:#8e8e93;margin:8px 0 14px}
+.row{display:flex;align-items:flex-end;gap:8px;margin-bottom:18px}
+.row.me{justify-content:flex-end}
+.av{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-size:11.5px;font-weight:700;flex:none;margin-bottom:22px}
+.col{display:flex;flex-direction:column;max-width:262px}
+.me .col{align-items:flex-end}
+.who{font-size:12.5px;color:#8e8e93;margin:0 0 4px 4px}
+.bub{padding:10px 14px;border-radius:15px;font-size:19px;line-height:1.28}
+.them .bub{background:#3d3e50;color:#f5f6fa}
+.me .bub{background:#2855a8;color:#fff}
+.ack{font-size:11.5px;color:#8e8e93;margin-top:5px;display:flex;gap:4px;align-items:center}
+.input{position:absolute;left:0;right:0;bottom:0;padding:10px 12px 34px;display:flex;align-items:center;gap:10px;background:#000}
+.field{flex:1;height:40px;border:1px solid #3a3a3c;border-radius:20px;padding:0 14px;display:flex;align-items:center;color:#6c6c70;font-size:17px}
+.home{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:134px;height:5px;border-radius:3px;background:#f5f6fa}
+</style></head><body>
+<div class="status"><span>7:42</span><span class="icons">
+<svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1" fill="#fff"/><rect x="5" y="5.5" width="3" height="6.5" rx="1" fill="#fff"/><rect x="10" y="3" width="3" height="9" rx="1" fill="#555"/><rect x="15" y="0" width="3" height="12" rx="1" fill="#555"/></svg>
+<svg width="26" height="12" viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3" fill="none" stroke="#888"/><rect x="2" y="2" width="15" height="8" rx="1.6" fill="#fff"/><rect x="23.5" y="4" width="1.8" height="4" rx=".8" fill="#888"/></svg>
+</span></div>
+<div class="nav"><span class="back"><svg width="12" height="20" viewBox="0 0 12 20"><path d="M10 2 L2 10 L10 18" fill="none" stroke="#3c7bf5" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg> Channels</span>
+<span class="title">Family<small>3 radios heard</small></span>
+<span class="right"><svg width="22" height="22" viewBox="0 0 22 22"><circle cx="11" cy="11" r="9.5" fill="none" stroke="#3c7bf5" stroke-width="1.8"/><rect x="10" y="9.5" width="2" height="6.5" rx="1" fill="#3c7bf5"/><circle cx="11" cy="6.6" r="1.3" fill="#3c7bf5"/></svg></span></div>
+<div class="list">
+<div class="when">Yesterday 6:05 PM</div>
+<div class="row me"><div class="col"><div class="bub">Radio is up on the roof. Can you read me?</div><div class="ack">Delivered to recipient <svg width="12" height="12" viewBox="0 0 12 12"><circle cx="6" cy="6" r="6" fill="#8e8e93"/><path d="M3.2 6.2 L5.2 8 L8.8 4.2" fill="none" stroke="#000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div></div>
+<div class="row them"><div class="av" style="background:#2f8f6b">ALX</div><div class="col"><div class="who">Alex's radio (!9e4b71c2)</div><div class="bub">Loud and clear, 2 hops.</div></div></div>
+<div class="when">Today 7:31 PM</div>
+<div class="row them"><div class="av" style="background:#c46a2f">MOM</div><div class="col"><div class="who">Mom's radio (!a3f2c1d8)</div><div class="bub">Power's out on our street. Phones are down too.</div></div></div>
+<div class="row me"><div class="col"><div class="bub">Everyone OK?</div><div class="ack">Delivered to mesh <svg width="12" height="12" viewBox="0 0 12 12"><circle cx="6" cy="6" r="6" fill="#8e8e93"/><path d="M3.2 6.2 L5.2 8 L8.8 4.2" fill="none" stroke="#000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div></div>
+<div class="row them"><div class="av" style="background:#2f8f6b">ALX</div><div class="col"><div class="who">Alex's radio (!9e4b71c2)</div><div class="bub">All good here.</div></div></div>
+</div>
+<div class="input"><svg width="26" height="26" viewBox="0 0 26 26"><circle cx="13" cy="13" r="11" fill="none" stroke="#8e8e93" stroke-width="1.8"/><circle cx="9.5" cy="11" r="1.3" fill="#8e8e93"/><circle cx="16.5" cy="11" r="1.3" fill="#8e8e93"/><path d="M8.5 15.5 Q13 19.5 17.5 15.5" fill="none" stroke="#8e8e93" stroke-width="1.8" stroke-linecap="round"/></svg>
+<div class="field">Message</div>
+<svg width="32" height="32" viewBox="0 0 32 32"><circle cx="16" cy="16" r="15" fill="#3a3a3c"/><path d="M16 23 V10 M10.5 15 L16 9.5 L21.5 15" fill="none" stroke="#8e8e93" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<div class="home"></div>
+</body></html>

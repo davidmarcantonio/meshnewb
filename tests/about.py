@@ -26,10 +26,19 @@ try:
     assert not pg.errs and not pg.csp, (pg.errs, pg.csp)
     print("opens on the tab, no outside request, no CSP errors")
 
+    # "How a message travels": the photo loads and the hops drawn over it cover it exactly
+    pg.wait_for_function("document.querySelector('.photo-scene img').complete")
+    assert pg.evaluate("document.querySelector('.photo-scene img').naturalWidth") >= 768
+    box = lambda sel: pg.evaluate(f"(() => {{ const r = document.querySelector('{sel}').getBoundingClientRect(); return [Math.round(r.width), Math.round(r.height)] }})()")
+    assert box(".photo-scene img") == box(".photo-scene svg.scene"), (box(".photo-scene img"), box(".photo-scene svg.scene"))
+    print("message photo loads under its hops")
+
     # flyers: linked PDFs and previews exist and are what they say
     for f in ["a", "b"]:
       r = pg.request.get(f"{URL}/flyers/meshnewb-flyer-{f}.pdf"); assert r.ok and r.body()[:5] == b"%PDF-", f
-      assert pg.evaluate(f"document.querySelector('img[src$=\"meshnewb-flyer-{f}.png\"]').naturalWidth") == 816
+      img = pg.locator(f'img[src$="meshnewb-flyer-{f}.png"]'); img.scroll_into_view_if_needed()  # loading=lazy
+      pg.wait_for_function("i => i.complete && i.naturalWidth > 0", arg=img.element_handle())
+      assert img.evaluate("i => i.naturalWidth") == 816
     print("flyers are served")
 
     # links out of the tab switch tabs in place

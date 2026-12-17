@@ -343,6 +343,16 @@ body[data-page="use"] ul.plain b { color: var(--text); font-weight: 500; }
 /* ===== What is Meshtastic? (about tab): drawings, the radio list and the flyers. ===== */
 .scene { display: block; width: 100%; height: auto; margin: 4px 0 12px; border-radius: 12px; }
 .examples .scene { margin: 0 0 10px; border-radius: 8px; }
+/* "How a message travels": a photo with the hops drawn over it as SVG, so the labels stay live text. */
+.photo-scene { position: relative; margin: 4px 0 12px; border-radius: 12px; overflow: hidden; aspect-ratio: 16 / 9; background: #2a2550; }
+.photo-scene img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.photo-scene .scene { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; border-radius: 0; }
+.photo-scene .hop-labels-sm { display: none; }
+@media (max-width: 600px) {
+  .photo-scene .hop-labels { display: none; }
+  .photo-scene .hop-labels-sm { display: inline; }
+  .photo-scene .hop-paths { stroke-width: 6; }
+}
 .examples { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
 .examples figure { margin: 0; border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg); padding: 8px 8px 12px; }
 .examples figcaption { padding: 0 4px; }

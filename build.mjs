@@ -48,6 +48,10 @@ for (const f of STATIC) copyFileSync(`assets/${f}`, `${out}/${f}`);
 const FLYERS = ["meshnewb-flyer-a.pdf", "meshnewb-flyer-a.png", "meshnewb-flyer-b.pdf", "meshnewb-flyer-b.png"].map((f) => `flyers/${f}`);
 mkdirSync(`${out}/flyers`, { recursive: true });
 for (const f of FLYERS) copyFileSync(`assets/${f}`, `${out}/${f}`);
+// About-tab photo ("How a message travels"). Committed files; assets/photos/src says how they were made.
+const PHOTOS = [768, 1536, 2400].map((w) => `photos/message-travels-${w}.webp`);
+mkdirSync(`${out}/photos`, { recursive: true });
+for (const f of PHOTOS) copyFileSync(`assets/${f}`, `${out}/${f}`);
 
 // The checked-out commit, not GITHUB_SHA: the daily presets refresh rebuilds the already-deployed app commit.
 const git = (cwd, args) => execSync(`git ${args}`, { cwd, stdio: ["ignore", "pipe", "ignore"] }).toString().trim();
